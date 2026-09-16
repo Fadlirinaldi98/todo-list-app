@@ -1,0 +1,30 @@
+{
+  "name": "todo-list-app",
+  "version": "1.0.0",
+  "description": "To-Do List Application with Local Storage",
+  "main": "index.js",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "eject": "expo eject"
+  },
+  "dependencies": {
+    "expo": "^50.0.0",
+    "expo-status-bar": "^1.11.1",
+    "react": "^18.2.0",
+    "react-native": "^0.73.0",
+    "@react-navigation/native": "^6.1.0",
+    "@react-navigation/bottom-tabs": "^6.5.0",
+    "react-native-screens": "^3.27.0",
+    "react-native-safe-area-context": "^4.7.0",
+    "@react-native-async-storage/async-storage": "^1.21.0",
+    "react-native-uuid": "^2.0.0",
+    "date-fns": "^2.30.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.20.0"
+  },
+  "private": true
+}
