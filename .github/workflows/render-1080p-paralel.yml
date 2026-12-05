@@ -53,6 +53,11 @@ jobs:
       matrix:
         idx: ${{ fromJSON(needs.hitung.outputs.matrix) }}
     steps:
+      - name: Pasang ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          ffmpeg -version | head -1
       - name: Unduh klip segmen ini saja
         env:
           URLS: ${{ inputs.klip_urls }}
@@ -93,6 +98,11 @@ jobs:
     needs: render-segmen
     runs-on: ubuntu-latest
     steps:
+      - name: Pasang ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          ffmpeg -version | head -1
       - name: Unduh semua segmen
         uses: actions/download-artifact@v4
         with:
