@@ -137,7 +137,11 @@ for (const job of jobs) {
       composition: comp,
       serveUrl,
       codec: "prores",
-      proresProfile: "4444",
+      // NOTE: the option name is proResProfile (capital R). A lowercase
+      // "proresProfile" is silently ignored by Remotion 4.0.548 and the
+      // render falls back to profile 3 (ProRes HQ), which CANNOT carry
+      // alpha — that was the 2026-12-06 overlay bug (yuv444p10le, no alpha).
+      proResProfile: "4444",
       pixelFormat: "yuva444p10le",
       imageFormat: "png",
       outputLocation: outPath,
