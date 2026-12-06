@@ -1,0 +1,5 @@
+RENDER — Bumi & Geografi run1 (Remotion-first, 98% motion grafis)
+Stok #021: 26 Kota Paling Ekstrem di Dunia. Ubah isi file ini lalu push
+untuk memicu workflow "Render Bumi Geografi run1" (render-bumi-geografi.yml)
+setelah workflow-nya dibuat di .github/workflows/ oleh agent induk.
+Run pemicu: 2026-12-06 malam (produksi massal semua channel).
