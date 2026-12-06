@@ -4,6 +4,7 @@ import {
   Audio,
   Easing,
   Img,
+  Loop,
   OffthreadVideo,
   Sequence,
   interpolate,
@@ -2594,7 +2595,15 @@ export const VideoPanjang: React.FC = () => {
           <Audio src={staticFile(`long/seg-${String(i + 1).padStart(2, "0")}.mp3`)} />
         </Sequence>
       ))}
-      <Audio src={staticFile("long/backsound.mp3")} loop volume={0.12} />
+      {/* backsound: two 180s halves (single file was too large for the push route), looped as a pair */}
+      <Loop durationInFrames={10800}>
+        <Sequence from={0} durationInFrames={5400}>
+          <Audio src={staticFile("long/backsound-a.mp3")} volume={0.12} />
+        </Sequence>
+        <Sequence from={5400} durationInFrames={5400}>
+          <Audio src={staticFile("long/backsound-b.mp3")} volume={0.12} />
+        </Sequence>
+      </Loop>
     </AbsoluteFill>
   );
 };
