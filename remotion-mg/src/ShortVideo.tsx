@@ -50,9 +50,10 @@ const buildWords = (): Word[] => {
   });
 };
 const WORDS = buildWords();
-const LINES: Word[][] = [];
-for (let i = 0; i < WORDS.length; i += 7) {
-  LINES.push(WORDS.slice(i, i + 7));
+// Short phrase chunks (max 5 words) so each karaoke state fits on ONE line.
+const CHUNKS: Word[][] = [];
+for (let i = 0; i < WORDS.length; i += 5) {
+  CHUNKS.push(WORDS.slice(i, i + 5));
 }
 
 // --- Map geometry -------------------------------------------------------------
@@ -1036,21 +1037,28 @@ const KisahBadge: React.FC = () => {
 };
 
 // --- Karaoke subtitles ---------------------------------------------------------------
+// Presentation (v3, user feedback 2026-12-06): smaller type, short <=5-word
+// chunks (one line per state), and a single tidy band whose centre sits at
+// 82% of frame height (top 1500 + height 148 -> centre 1574/1920) — above
+// the Shorts bottom UI zone, constant for the whole video (no jumping while
+// the opening title elements, which sit higher, are on screen).
 const KaraokeSubtitles: React.FC = () => {
   const frame = useCurrentFrame();
   const activeIdx = WORDS.findIndex((w) => frame >= w.from && frame < w.to);
   const idx = activeIdx >= 0 ? activeIdx : WORDS.length - 1;
-  const lineIdx = Math.floor(idx / 7);
-  const line = LINES[lineIdx];
-  const activeInLine = idx - lineIdx * 7;
+  const chunkIdx = Math.floor(idx / 5);
+  const chunk = CHUNKS[chunkIdx];
+  const activeInChunk = idx - chunkIdx * 5;
   return (
     <div
       style={{
         position: "absolute",
         left: 0,
         right: 0,
-        bottom: 116,
+        top: 1500,
+        height: 148,
         display: "flex",
+        alignItems: "center",
         justifyContent: "center",
         padding: "0 54px",
       }}
@@ -1058,15 +1066,16 @@ const KaraokeSubtitles: React.FC = () => {
       <div
         style={{
           fontFamily: FONT,
-          fontSize: 47,
+          fontSize: 38,
           lineHeight: 1.32,
           textAlign: "center",
           maxWidth: 980,
+          whiteSpace: "nowrap",
         }}
       >
-        {line.map((w, i) => {
-          const isActive = i === activeInLine;
-          const spoken = i < activeInLine;
+        {chunk.map((w, i) => {
+          const isActive = i === activeInChunk;
+          const spoken = i < activeInChunk;
           return (
             <span
               key={i}
@@ -1080,15 +1089,15 @@ const KaraokeSubtitles: React.FC = () => {
                 background: isActive
                   ? "linear-gradient(90deg, #1E88E5, #00C853)"
                   : "transparent",
-                borderRadius: 12,
-                padding: isActive ? "1px 13px 3px" : "1px 0 3px",
+                borderRadius: 10,
+                padding: isActive ? "0px 9px 2px" : "0px 0 2px",
                 textShadow: isActive
                   ? "0 2px 8px rgba(0,0,0,0.55)"
                   : "0 2px 10px rgba(0,0,0,0.95), 0 0 26px rgba(0,0,0,0.7)",
               }}
             >
               {w.text}
-              {i < line.length - 1 ? " " : ""}
+              {i < chunk.length - 1 ? " " : ""}
             </span>
           );
         })}
