@@ -1,0 +1,1428 @@
+{
+ "totalFrames": 26418,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0,
+   "duration": 905,
+   "audio": "audio/seg-01.mp3",
+   "subs": [
+    {
+     "start": 0,
+     "end": 154,
+     "text": "Tidak ada satu pun jalan darat yang menghubungkan kota ini ke dunia luar."
+    },
+    {
+     "start": 154,
+     "end": 328,
+     "text": "Namanya Norilsk, di Siberia, Rusia, rumah bagi lebih dari 170 ribu orang yang hanya"
+    },
+    {
+     "start": 328,
+     "end": 469,
+     "text": "bisa keluar lewat pesawat, atau kapal saat sungainya tidak membeku."
+    },
+    {
+     "start": 469,
+     "end": 644,
+     "text": "Di musim dingin, suhunya bisa jatuh di bawah minus 50 derajat Celsius, cukup dingin"
+    },
+    {
+     "start": 644,
+     "end": 760,
+     "text": "untuk membuat napasmu berubah jadi kristal es di udara."
+    },
+    {
+     "start": 760,
+     "end": 905,
+     "text": "Kota sebesar ini, terputus total dari semua jalan raya di planet ini."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "start": 905,
+   "duration": 1233,
+   "audio": "audio/seg-02.mp3",
+   "subs": [
+    {
+     "start": 0,
+     "end": 176,
+     "text": "Tetangga jauhnya, Yakutsk, dibangun di atas permafrost, tanah yang membeku permanen"
+    },
+    {
+     "start": 176,
+     "end": 210,
+     "text": "sepanjang tahun."
+    },
+    {
+     "start": 210,
+     "end": 375,
+     "text": "Karena tanahnya es abadi, gedung-gedung di sana berdiri di atas tiang pancang,"
+    },
+    {
+     "start": 375,
+     "end": 495,
+     "text": "supaya panas bangunan tidak mencairkan tanah di bawahnya."
+    },
+    {
+     "start": 495,
+     "end": 627,
+     "text": "Kalau tanah itu mencair, seluruh gedung bisa miring dan retak."
+    },
+    {
+     "start": 627,
+     "end": 762,
+     "text": "Suhu musim dinginnya rata-rata sekitar minus 38 derajat Celsius."
+    },
+    {
+     "start": 762,
+     "end": 931,
+     "text": "Bahkan pipa airnya pun dibangun melayang di atas tanah, karena pipa yang ditanam"
+    },
+    {
+     "start": 931,
+     "end": 1037,
+     "text": "pasti membeku atau merusak permafrost di bawahnya."
+    },
+    {
+     "start": 1037,
+     "end": 1200,
+     "text": "Kota ini membuktikan manusia bisa membangun kota modern di atas es yang tidak"
+    },
+    {
+     "start": 1200,
+     "end": 1232,
+     "text": "pernah mencair."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "start": 2138,
+   "duration": 1311,
+   "audio": "audio/seg-03.mp3",
+   "subs": [
+    {
+     "start": 0,
+     "end": 115,
+     "text": "Di Tromsø, Norwegia, matahari punya jadwal yang kacau."
+    },
+    {
+     "start": 115,
+     "end": 290,
+     "text": "Setiap tahun kota ini mengalami malam kutub, saat matahari tidak terbit sama sekali"
+    },
+    {
+     "start": 290,
+     "end": 462,
+     "text": "selama berminggu-minggu, lalu berganti matahari tengah malam, saat matahari tidak"
+    },
+    {
+     "start": 462,
+     "end": 566,
+     "text": "terbenam dan langit tetap terang di jam 12 malam."
+    },
+    {
+     "start": 566,
+     "end": 727,
+     "text": "Penduduknya tidur dengan matahari bersinar di luar jendela, dan beraktivitas"
+    },
+    {
+     "start": 727,
+     "end": 802,
+     "text": "berminggu-minggu dalam gelap total."
+    },
+    {
+     "start": 802,
+     "end": 967,
+     "text": "Di tengah malam kutub, satu-satunya hiburan langit adalah aurora borealis yang"
+    },
+    {
+     "start": 967,
+     "end": 1086,
+     "text": "menari-nari di atas kota hampir setiap malam yang cerah."
+    },
+    {
+     "start": 1086,
+     "end": 1253,
+     "text": "Jam biologis manusia tidak dirancang untuk ini, tapi mereka menjalaninya setiap"
+    },
+    {
+     "start": 1253,
+     "end": 1310,
+     "text": "tahun seolah itu hal biasa."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "start": 3449,
+   "duration": 1174,
+   "audio": "audio/seg-04.mp3",
+   "subs": [
+    {
+     "start": 0,
+     "end": 176,
+     "text": "Bayangkan kamu tinggal di Utqiagvik, Alaska, kota paling utara di Amerika Serikat."
+    },
+    {
+     "start": 176,
+     "end": 288,
+     "text": "Suatu pagi di bulan November, matahari tidak terbit."
+    },
+    {
+     "start": 288,
+     "end": 330,
+     "text": "Besoknya juga tidak."
+    },
+    {
+     "start": 330,
+     "end": 373,
+     "text": "Dan lusa juga tidak."
+    },
+    {
+     "start": 373,
+     "end": 551,
+     "text": "Selama 65 hari penuh, kotamu tenggelam dalam malam kutub, dan kamu berangkat kerja,"
+    },
+    {
+     "start": 551,
+     "end": 637,
+     "text": "sekolah, dan belanja dalam gelap gulita."
+    },
+    {
+     "start": 637,
+     "end": 730,
+     "text": "Matahari baru muncul lagi di akhir Januari."
+    },
+    {
+     "start": 730,
+     "end": 895,
+     "text": "Anak-anak di sana tumbuh dengan kenyataan aneh: ada masa ketika jam berangkat"
+    },
+    {
+     "start": 895,
+     "end": 1011,
+     "text": "sekolah dan jam pulang sekolah sama-sama gelap gulita."
+    },
+    {
+     "start": 1011,
+     "end": 1174,
+     "text": "Dua bulan tanpa satu pun fajar, dan itu kejadian biasa setiap tahun di sana."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "start": 4623,
+   "duration": 957,
+   "audio": "audio/seg-05.mp3",
+   "subs": [
+    {
+     "start": 0,
+     "end": 79,
+     "text": "Kebalikannya terjadi di Aswan, Mesir."
+    },
+    {
+     "start": 79,
+     "end": 252,
+     "text": "Kota besar ini termasuk yang paling jarang hujan di Bumi, rata-rata hanya sekitar"
+    },
+    {
+     "start": 252,
+     "end": 425,
+     "text": "satu milimeter hujan dalam setahun, bahkan bisa bertahun-tahun tanpa setetes pun."
+    },
+    {
+     "start": 425,
+     "end": 600,
+     "text": "Sebagai perbandingan, kota tropis seperti Jakarta menerima hujan lebih dari seribu"
+    },
+    {
+     "start": 600,
+     "end": 630,
+     "text": "kali lipatnya."
+    },
+    {
+     "start": 630,
+     "end": 762,
+     "text": "Di Aswan, payung bukan perlengkapan cuaca, tapi barang langka."
+    },
+    {
+     "start": 762,
+     "end": 933,
+     "text": "Sungai Nil yang mengalir di tepinya adalah satu-satunya alasan kota sekering ini"
+    },
+    {
+     "start": 933,
+     "end": 957,
+     "text": "bisa hidup."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "start": 5580,
+   "duration": 1157,
+   "audio": "audio/seg-06.mp3",
+   "subs": [
+    {
+     "start": 0,
+     "end": 165,
+     "text": "Kota-kota gurun seperti Kairouan di Tunisia bertahan dari panas dengan cara yang"
+    },
+    {
+     "start": 165,
+     "end": 221,
+     "text": "sudah berumur berabad-abad."
+    },
+    {
+     "start": 221,
+     "end": 385,
+     "text": "Dinding tebal, jendela kecil, dan gang-gang sempit dirancang untuk menahan terik"
+    },
+    {
+     "start": 385,
+     "end": 482,
+     "text": "dan mengalirkan angin sejuk di antara bangunan."
+    },
+    {
+     "start": 482,
+     "end": 653,
+     "text": "Tanpa AC, tanpa listrik, arsitektur kuno ini membuat suhu di dalam rumah jauh lebih"
+    },
+    {
+     "start": 653,
+     "end": 723,
+     "text": "sejuk daripada jalanan di luarnya."
+    },
+    {
+     "start": 723,
+     "end": 888,
+     "text": "Halaman dalam yang teduh menjadi jantung rumah-rumah di sana, tempat udara panas"
+    },
+    {
+     "start": 888,
+     "end": 971,
+     "text": "naik dan udara sejuk berkumpul di bawah."
+    },
+    {
+     "start": 971,
+     "end": 1136,
+     "text": "Teknologi pendingin modern ternyata sudah dikuasai tukang bangunan ratusan tahun"
+    },
+    {
+     "start": 1136,
+     "end": 1156,
+     "text": "yang lalu."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "start": 6737,
+   "duration": 1187,
+   "audio": "audio/seg-07.mp3",
+   "subs": [
+    {
+     "start": 0,
+     "end": 118,
+     "text": "Venice di Italia berdiri di atas hutan yang tenggelam."
+    },
+    {
+     "start": 118,
+     "end": 298,
+     "text": "Kota ini dibangun di atas ratusan ribu tiang kayu yang ditancapkan ke dasar laguna"
+    },
+    {
+     "start": 298,
+     "end": 320,
+     "text": "berlumpur."
+    },
+    {
+     "start": 320,
+     "end": 499,
+     "text": "Ajaibnya, kayu-kayu itu tidak membusuk karena terendam air tanpa oksigen, sebagian"
+    },
+    {
+     "start": 499,
+     "end": 611,
+     "text": "justru mengeras seperti batu setelah ratusan tahun."
+    },
+    {
+     "start": 611,
+     "end": 790,
+     "text": "Setiap beberapa tahun kota ini kebanjiran air pasang yang menggenangi lapangan dan"
+    },
+    {
+     "start": 790,
+     "end": 930,
+     "text": "gang-gangnya, dan warga berjalan di atas jembatan papan darurat."
+    },
+    {
+     "start": 930,
+     "end": 1101,
+     "text": "Jadi setiap istana megah dan gereja raksasa di Venice sebenarnya bertumpu pada"
+    },
+    {
+     "start": 1101,
+     "end": 1187,
+     "text": "pohon-pohon yang terbalik di bawah air."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "start": 7924,
+   "duration": 779,
+   "audio": "audio/seg-08.mp3",
+   "subs": [
+    {
+     "start": 0,
+     "end": 97,
+     "text": "Di Matera, Italia, orang tinggal di dalam gua."
+    },
+    {
+     "start": 97,
+     "end": 262,
+     "text": "Kompleks rumah gua bernama Sassi ini dipahat di dinding ngarai dan sudah dihuni"
+    },
+    {
+     "start": 262,
+     "end": 430,
+     "text": "sejak zaman prasejarah, menjadikannya salah satu permukiman tertua di dunia yang"
+    },
+    {
+     "start": 430,
+     "end": 491,
+     "text": "terus dihuni sampai sekarang."
+    },
+    {
+     "start": 491,
+     "end": 657,
+     "text": "Bayangkan, alamat rumahmu adalah lubang di tebing yang sudah ditinggali manusia"
+    },
+    {
+     "start": 657,
+     "end": 778,
+     "text": "selama ribuan tahun, jauh sebelum piramida Mesir dibangun."
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "start": 8703,
+   "duration": 835,
+   "audio": "audio/seg-09.mp3",
+   "subs": [
+    {
+     "start": 0,
+     "end": 180,
+     "text": "Chefchaouen di Maroko memutuskan untuk mengecat seluruh kotanya dengan satu warna:"
+    },
+    {
+     "start": 180,
+     "end": 192,
+     "text": "biru."
+    },
+    {
+     "start": 192,
+     "end": 361,
+     "text": "Dinding, tangga, pintu, sampai gang-gang sempit, semuanya biru dalam berbagai"
+    },
+    {
+     "start": 361,
+     "end": 379,
+     "text": "gradasi."
+    },
+    {
+     "start": 379,
+     "end": 557,
+     "text": "Dari kejauhan, kota ini terlihat seperti sepotong langit yang jatuh ke pegunungan"
+    },
+    {
+     "start": 557,
+     "end": 566,
+     "text": "Rif."
+    },
+    {
+     "start": 566,
+     "end": 737,
+     "text": "Tidak ada yang tahu pasti alasan awalnya, tapi warna biru itu sekarang menjadi"
+    },
+    {
+     "start": 737,
+     "end": 834,
+     "text": "alasan ribuan wisatawan datang setiap tahun."
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "start": 9538,
+   "duration": 833,
+   "audio": "audio/seg-10.mp3",
+   "subs": [
+    {
+     "start": 0,
+     "end": 127,
+     "text": "Rothenburg di Jerman seperti mesin waktu yang masih berfungsi."
+    },
+    {
+     "start": 127,
+     "end": 286,
+     "text": "Tembok kota abad pertengahannya masih utuh melingkari kota tua, lengkap dengan"
+    },
+    {
+     "start": 286,
+     "end": 395,
+     "text": "menara dan gerbang yang bisa kamu jelajahi dari atas."
+    },
+    {
+     "start": 395,
+     "end": 550,
+     "text": "Berjalan di sana rasanya seperti masuk ke film abad ke-14, bedanya tidak ada"
+    },
+    {
+     "start": 550,
+     "end": 698,
+     "text": "properti palsu, semuanya bangunan asli yang sudah berdiri ratusan tahun."
+    },
+    {
+     "start": 698,
+     "end": 833,
+     "text": "Setiap sudutnya terlihat persis seperti kartu pos dari Eropa kuno."
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "start": 10371,
+   "duration": 819,
+   "audio": "audio/seg-11.mp3",
+   "subs": [
+    {
+     "start": 0,
+     "end": 156,
+     "text": "Hallstatt di Austria adalah desa tepi danau yang umurnya luar biasa tua."
+    },
+    {
+     "start": 156,
+     "end": 325,
+     "text": "Di atas desanya ada tambang garam prasejarah, salah satu yang tertua di dunia,"
+    },
+    {
+     "start": 325,
+     "end": 412,
+     "text": "karena garam dulu berharga seperti emas."
+    },
+    {
+     "start": 412,
+     "end": 583,
+     "text": "Desa mungil ini begitu indah sampai-sampai sebuah negara pernah membuat replika"
+    },
+    {
+     "start": 583,
+     "end": 643,
+     "text": "persisnya dalam ukuran asli."
+    },
+    {
+     "start": 643,
+     "end": 819,
+     "text": "Bayangkan, desamu sangat cantik sampai negara lain menyalinnya satu banding satu."
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "start": 11190,
+   "duration": 1073,
+   "audio": "audio/seg-12.mp3",
+   "subs": [
+    {
+     "start": 0,
+     "end": 111,
+     "text": "Santorini di Yunani dibangun di bibir kawah raksasa."
+    },
+    {
+     "start": 111,
+     "end": 280,
+     "text": "Pulau ini adalah sisa kaldera gunung berapi yang meletus dahsyat di zaman kuno,"
+    },
+    {
+     "start": 280,
+     "end": 388,
+     "text": "salah satu letusan terbesar dalam sejarah manusia."
+    },
+    {
+     "start": 388,
+     "end": 565,
+     "text": "Rumah-rumah putihnya menempel di tebing curam ratusan meter di atas laut, yang dulu"
+    },
+    {
+     "start": 565,
+     "end": 623,
+     "text": "adalah mulut gunung berapi."
+    },
+    {
+     "start": 623,
+     "end": 794,
+     "text": "Letusan itu diperkirakan mengubur kota kuno Akrotiri di bawah abu tebal, seperti"
+    },
+    {
+     "start": 794,
+     "end": 848,
+     "text": "Pompeii versi Laut Aegea."
+    },
+    {
+     "start": 848,
+     "end": 1021,
+     "text": "Setiap matahari terbenam yang romantis di sana terjadi di atas gunung yang pernah"
+    },
+    {
+     "start": 1021,
+     "end": 1073,
+     "text": "menghancurkan peradaban."
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "start": 12263,
+   "duration": 1240,
+   "audio": "audio/seg-13.mp3",
+   "subs": [
+    {
+     "start": 0,
+     "end": 134,
+     "text": "Di Cappadocia, Turki, kota ekstremnya justru ada di bawah tanah."
+    },
+    {
+     "start": 134,
+     "end": 292,
+     "text": "Derinkuyu adalah kota bawah tanah 18 tingkat yang digali jauh ke dalam bumi,"
+    },
+    {
+     "start": 292,
+     "end": 455,
+     "text": "lengkap dengan ruang tinggal, gudang, dan lorong sempit yang bisa ditutup batu"
+    },
+    {
+     "start": 455,
+     "end": 472,
+     "text": "raksasa."
+    },
+    {
+     "start": 472,
+     "end": 630,
+     "text": "Kota ini bisa menampung sampai 20 ribu orang bersembunyi di bawah permukaan."
+    },
+    {
+     "start": 630,
+     "end": 801,
+     "text": "Ada sumur, dapur, bahkan tempat persembunyian khusus, semuanya tersembunyi puluhan"
+    },
+    {
+     "start": 801,
+     "end": 895,
+     "text": "meter di bawah ladang yang tampak biasa saja."
+    },
+    {
+     "start": 895,
+     "end": 1050,
+     "text": "Kalau kamu suka kota-kota mustahil kayak gini, subscribe Bumi dan Geografi"
+    },
+    {
+     "start": 1050,
+     "end": 1213,
+     "text": "sekarang, karena separuh daftar ini belum kamu lihat, dan yang berikutnya jauh"
+    },
+    {
+     "start": 1213,
+     "end": 1240,
+     "text": "lebih tinggi."
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "start": 13503,
+   "duration": 1091,
+   "audio": "audio/seg-14.mp3",
+   "subs": [
+    {
+     "start": 0,
+     "end": 98,
+     "text": "Petra di Yordania tidak dibangun, tapi dipahat."
+    },
+    {
+     "start": 98,
+     "end": 264,
+     "text": "Seluruh fasad bangunannya diukir langsung pada tebing batu pasir merah muda oleh"
+    },
+    {
+     "start": 264,
+     "end": 359,
+     "text": "bangsa Nabatea lebih dari dua ribu tahun lalu."
+    },
+    {
+     "start": 359,
+     "end": 530,
+     "text": "Untuk sampai ke sana, kamu harus berjalan melewati ngarai sempit bernama Siq, lalu"
+    },
+    {
+     "start": 530,
+     "end": 669,
+     "text": "tiba-tiba tebing terbuka dan bangunan raksasa muncul di depan mata."
+    },
+    {
+     "start": 669,
+     "end": 837,
+     "text": "Bangunan terkenalnya, Al-Khazneh, dipercaya dulunya adalah makam raja yang diukir"
+    },
+    {
+     "start": 837,
+     "end": 955,
+     "text": "dengan presisi luar biasa tanpa teknologi modern apa pun."
+    },
+    {
+     "start": 955,
+     "end": 1090,
+     "text": "Kota ini sempat hilang dari peta dunia barat selama berabad-abad."
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "start": 14594,
+   "duration": 1221,
+   "audio": "audio/seg-15.mp3",
+   "subs": [
+    {
+     "start": 0,
+     "end": 184,
+     "text": "Machu Picchu dibangun bangsa Inca di punggungan pegunungan Andes pada ketinggian"
+    },
+    {
+     "start": 184,
+     "end": 260,
+     "text": "sekitar 2.430 meter di atas laut."
+    },
+    {
+     "start": 260,
+     "end": 435,
+     "text": "Batu-batu raksasanya dipotong begitu presisi sampai selembar pisau pun sulit"
+    },
+    {
+     "start": 435,
+     "end": 617,
+     "text": "diselipkan di celahnya, dan semuanya disusun tanpa roda dan tanpa hewan penarik"
+    },
+    {
+     "start": 617,
+     "end": 631,
+     "text": "besar."
+    },
+    {
+     "start": 631,
+     "end": 811,
+     "text": "Sampai hari ini tidak ada yang tahu pasti untuk apa kota ini dibangun, istana,"
+    },
+    {
+     "start": 811,
+     "end": 986,
+     "text": "benteng, atau tempat suci, dan misteri itu justru membuatnya makin terkenal."
+    },
+    {
+     "start": 986,
+     "end": 1173,
+     "text": "Kota ini tidak pernah ditemukan penjajah Spanyol, dan baru diperkenalkan ke dunia"
+    },
+    {
+     "start": 1173,
+     "end": 1221,
+     "text": "luar pada tahun 1911."
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "start": 15815,
+   "duration": 755,
+   "audio": "audio/seg-16.mp3",
+   "subs": [
+    {
+     "start": 0,
+     "end": 159,
+     "text": "Tidak jauh dari sana, Cusco pernah menjadi ibu kota Kekaisaran Inca, kekaisaran"
+    },
+    {
+     "start": 159,
+     "end": 247,
+     "text": "terbesar di Amerika sebelum Columbus datang."
+    },
+    {
+     "start": 247,
+     "end": 407,
+     "text": "Fondasi batu Inca di kota ini begitu kuat sampai gempa-gempa besar menghancurkan"
+    },
+    {
+     "start": 407,
+     "end": 570,
+     "text": "bangunan kolonial Spanyol di atasnya, tapi tembok Inca di bawahnya tetap berdiri."
+    },
+    {
+     "start": 570,
+     "end": 736,
+     "text": "Para penjajah membangun di atas batu Inca karena tidak ada fondasi yang lebih kokoh"
+    },
+    {
+     "start": 736,
+     "end": 755,
+     "text": "dari itu."
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "start": 16570,
+   "duration": 1084,
+   "audio": "audio/seg-17.mp3",
+   "subs": [
+    {
+     "start": 0,
+     "end": 167,
+     "text": "Lhasa di Tibet adalah salah satu kota tertinggi di dunia, berada di ketinggian"
+    },
+    {
+     "start": 167,
+     "end": 209,
+     "text": "sekitar 3.650 meter."
+    },
+    {
+     "start": 209,
+     "end": 378,
+     "text": "Di sana udara mengandung oksigen jauh lebih tipis daripada di tepi pantai, jadi"
+    },
+    {
+     "start": 378,
+     "end": 551,
+     "text": "pendatang baru bisa langsung pusing dan sesak napas hanya karena berjalan terlalu"
+    },
+    {
+     "start": 551,
+     "end": 564,
+     "text": "cepat."
+    },
+    {
+     "start": 564,
+     "end": 739,
+     "text": "Istana Potala yang menjulang di atas kota ini punya lebih dari seribu ruangan, dan"
+    },
+    {
+     "start": 739,
+     "end": 833,
+     "text": "dulu menjadi istana musim dingin Dalai Lama."
+    },
+    {
+     "start": 833,
+     "end": 1011,
+     "text": "Tapi bagi penduduknya, napas pendek itu harga biasa untuk tinggal di atap dunia, di"
+    },
+    {
+     "start": 1011,
+     "end": 1083,
+     "text": "bawah bayang-bayang Istana Potala."
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "start": 17654,
+   "duration": 1049,
+   "audio": "audio/seg-18.mp3",
+   "subs": [
+    {
+     "start": 0,
+     "end": 161,
+     "text": "El Alto di Bolivia lebih ekstrem lagi, kota besar ini berada di ketinggian lebih"
+    },
+    {
+     "start": 161,
+     "end": 195,
+     "text": "dari 4.000 meter."
+    },
+    {
+     "start": 195,
+     "end": 356,
+     "text": "Di ketinggian itu air mendidih pada suhu yang lebih rendah, bola terasa melayang"
+    },
+    {
+     "start": 356,
+     "end": 504,
+     "text": "lebih jauh, dan bandara internasionalnya termasuk yang tertinggi di dunia."
+    },
+    {
+     "start": 504,
+     "end": 671,
+     "text": "Bahkan memasak nasi pun jadi tantangan di sana, karena tekanan udara rendah membuat"
+    },
+    {
+     "start": 671,
+     "end": 782,
+     "text": "air tidak pernah benar-benar sepanas di dataran rendah."
+    },
+    {
+     "start": 782,
+     "end": 946,
+     "text": "Ratusan ribu orang hidup normal di tempat yang membuat atlet profesional pun harus"
+    },
+    {
+     "start": 946,
+     "end": 1049,
+     "text": "beradaptasi berhari-hari sebelum berani bertanding."
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "start": 18703,
+   "duration": 1108,
+   "audio": "audio/seg-19.mp3",
+   "subs": [
+    {
+     "start": 0,
+     "end": 170,
+     "text": "Quito di Ekuador adalah ibu kota tertinggi kedua di dunia, dan uniknya kota ini"
+    },
+    {
+     "start": 170,
+     "end": 265,
+     "text": "berdiri hampir persis di garis khatulistiwa."
+    },
+    {
+     "start": 265,
+     "end": 439,
+     "text": "Artinya kamu bisa berdiri dengan satu kaki di belahan Bumi utara dan satu kaki di"
+    },
+    {
+     "start": 439,
+     "end": 620,
+     "text": "belahan Bumi selatan, di sebuah kota pegunungan yang udaranya sejuk sepanjang tahun."
+    },
+    {
+     "start": 620,
+     "end": 791,
+     "text": "Di titik nol khatulistiwa dekat kota ini ada monumen terkenal, tempat wisatawan"
+    },
+    {
+     "start": 791,
+     "end": 888,
+     "text": "berfoto dengan dua kaki di dua belahan dunia."
+    },
+    {
+     "start": 888,
+     "end": 1053,
+     "text": "Ibu kota setinggi ini biasanya dingin, tapi khatulistiwa membuat Quito terasa"
+    },
+    {
+     "start": 1053,
+     "end": 1107,
+     "text": "seperti musim semi abadi."
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "start": 19811,
+   "duration": 714,
+   "audio": "audio/seg-20.mp3",
+   "subs": [
+    {
+     "start": 0,
+     "end": 112,
+     "text": "Reykjavik adalah ibu kota negara paling utara di dunia."
+    },
+    {
+     "start": 112,
+     "end": 276,
+     "text": "Ibu kota Islandia ini memanaskan hampir seluruh kotanya dengan energi panas bumi,"
+    },
+    {
+     "start": 276,
+     "end": 421,
+     "text": "jadi trotoarnya pun bisa hangat dan bebas salju di tengah musim dingin."
+    },
+    {
+     "start": 421,
+     "end": 581,
+     "text": "Bayangkan, kota yang lebih dekat ke Kutub Utara daripada ke Eropa daratan, tapi"
+    },
+    {
+     "start": 581,
+     "end": 713,
+     "text": "kolam renang luar ruangannya tetap beruap hangat sepanjang tahun."
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "start": 20525,
+   "duration": 1010,
+   "audio": "audio/seg-21.mp3",
+   "subs": [
+    {
+     "start": 0,
+     "end": 160,
+     "text": "Di ujung lain planet ini ada Ushuaia di Argentina, yang dijuluki kota di ujung"
+    },
+    {
+     "start": 160,
+     "end": 248,
+     "text": "dunia karena posisinya yang paling selatan."
+    },
+    {
+     "start": 248,
+     "end": 408,
+     "text": "Dari pelabuhannya, kapal-kapal berangkat menuju Antarktika yang jaraknya hanya"
+    },
+    {
+     "start": 408,
+     "end": 460,
+     "text": "sekitar seribu kilometer."
+    },
+    {
+     "start": 460,
+     "end": 628,
+     "text": "Mercusuar dan penjara tuanya dulu menjadi penanda terakhir peradaban sebelum kapal"
+    },
+    {
+     "start": 628,
+     "end": 726,
+     "text": "memasuki perairan paling liar menuju Antarktika."
+    },
+    {
+     "start": 726,
+     "end": 897,
+     "text": "Di musim panas mataharinya bisa bersinar sampai 17 jam sehari, seolah kota terakhir"
+    },
+    {
+     "start": 897,
+     "end": 1009,
+     "text": "di Bumi ini menebus gelapnya musim dingin yang panjang."
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "start": 21535,
+   "duration": 995,
+   "audio": "audio/seg-22.mp3",
+   "subs": [
+    {
+     "start": 0,
+     "end": 168,
+     "text": "Longyearbyen di Svalbard punya aturan yang tidak masuk akal: dilarang dikuburkan di"
+    },
+    {
+     "start": 168,
+     "end": 178,
+     "text": "sana."
+    },
+    {
+     "start": 178,
+     "end": 332,
+     "text": "Tanahnya yang beku permanen mengawetkan jenazah utuh-utuh, termasuk virus di"
+    },
+    {
+     "start": 332,
+     "end": 468,
+     "text": "dalamnya, jadi sejak puluhan tahun lalu pemakaman biasa dihentikan."
+    },
+    {
+     "start": 468,
+     "end": 628,
+     "text": "Karena tidak boleh ada kuburan baru, warga yang meninggal harus diterbangkan ke"
+    },
+    {
+     "start": 628,
+     "end": 725,
+     "text": "daratan utama Norwegia untuk dimakamkan di sana."
+    },
+    {
+     "start": 725,
+     "end": 891,
+     "text": "Kota ini juga menyimpan brankas benih dunia, cadangan benih tanaman pangan seluruh"
+    },
+    {
+     "start": 891,
+     "end": 994,
+     "text": "planet, yang terkubur jauh di dalam gunung bekunya."
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "start": 22530,
+   "duration": 798,
+   "audio": "audio/seg-23.mp3",
+   "subs": [
+    {
+     "start": 0,
+     "end": 158,
+     "text": "Whittier di Alaska mungkin kota dengan alamat paling simpel: hampir semua"
+    },
+    {
+     "start": 158,
+     "end": 277,
+     "text": "penduduknya tinggal di satu gedung 14 lantai yang sama."
+    },
+    {
+     "start": 277,
+     "end": 450,
+     "text": "Di dalam gedung itu ada apartemen, kantor pos, gereja, dan toko, jadi warga bisa"
+    },
+    {
+     "start": 450,
+     "end": 588,
+     "text": "menjalani hari tanpa keluar menghadapi cuaca Alaska yang brutal."
+    },
+    {
+     "start": 588,
+     "end": 754,
+     "text": "Bayangkan tinggal satu gedung dengan seluruh tetanggamu, karena memang itulah"
+    },
+    {
+     "start": 754,
+     "end": 798,
+     "text": "seluruh isi kotanya."
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "start": 23328,
+   "duration": 986,
+   "audio": "audio/seg-24.mp3",
+   "subs": [
+    {
+     "start": 0,
+     "end": 161,
+     "text": "Monowi di Amerika Serikat memecahkan rekor yang tidak akan bisa dikalahkan kota"
+    },
+    {
+     "start": 161,
+     "end": 238,
+     "text": "mana pun: penduduknya cuma satu orang."
+    },
+    {
+     "start": 238,
+     "end": 392,
+     "text": "Perempuan bernama Elsie Eiler tinggal sendirian di sana, dan karena cuma dia"
+    },
+    {
+     "start": 392,
+     "end": 555,
+     "text": "warganya, dia sekaligus menjadi wali kota, bendahara, dan pengelola perpustakaan"
+    },
+    {
+     "start": 555,
+     "end": 597,
+     "text": "bagi dirinya sendiri."
+    },
+    {
+     "start": 597,
+     "end": 752,
+     "text": "Satu-satunya bar di kota itu juga miliknya, dan dia memberi izin usaha untuk"
+    },
+    {
+     "start": 752,
+     "end": 811,
+     "text": "dirinya sendiri setiap tahun."
+    },
+    {
+     "start": 811,
+     "end": 969,
+     "text": "Dia bahkan membayar pajak kepada dirinya sendiri, supaya jalanan kotanya tetap"
+    },
+    {
+     "start": 969,
+     "end": 986,
+     "text": "terawat."
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "start": 24314,
+   "duration": 791,
+   "audio": "audio/seg-25.mp3",
+   "subs": [
+    {
+     "start": 0,
+     "end": 104,
+     "text": "Giethoorn di Belanda dijuluki desa tanpa jalan."
+    },
+    {
+     "start": 104,
+     "end": 280,
+     "text": "Di kawasan tuanya tidak ada jalan raya sama sekali, transportasinya lewat kanal,"
+    },
+    {
+     "start": 280,
+     "end": 441,
+     "text": "dengan perahu, jembatan kayu kecil, dan jalan setapak untuk pejalan kaki."
+    },
+    {
+     "start": 441,
+     "end": 620,
+     "text": "Di sana tidak ada suara klakson, yang ada hanya suara air dan perahu listrik yang"
+    },
+    {
+     "start": 620,
+     "end": 662,
+     "text": "nyaris tanpa bunyi."
+    },
+    {
+     "start": 662,
+     "end": 790,
+     "text": "Desa ini membuktikan kota modern tidak selalu butuh aspal."
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "start": 25105,
+   "duration": 1313,
+   "audio": "audio/seg-26.mp3",
+   "subs": [
+    {
+     "start": 0,
+     "end": 73,
+     "text": "Terakhir, Coober Pedy di Australia."
+    },
+    {
+     "start": 73,
+     "end": 245,
+     "text": "Kota tambang ini menghasilkan sebagian besar opal putih dunia, tapi yang membuatnya"
+    },
+    {
+     "start": 245,
+     "end": 413,
+     "text": "ekstrem adalah warganya tinggal di bawah tanah untuk menghindari panas gurun yang"
+    },
+    {
+     "start": 413,
+     "end": 482,
+     "text": "bisa melewati 40 derajat Celsius."
+    },
+    {
+     "start": 482,
+     "end": 604,
+     "text": "Rumah, hotel, bahkan gereja, semuanya digali ke dalam bumi."
+    },
+    {
+     "start": 604,
+     "end": 769,
+     "text": "Di bawah tanah, suhu ruangan selalu nyaman sepanjang tahun, berbanding terbalik"
+    },
+    {
+     "start": 769,
+     "end": 899,
+     "text": "dengan permukaan yang bisa membakar kulit dalam hitungan menit."
+    },
+    {
+     "start": 899,
+     "end": 1062,
+     "text": "Jadi, dari kota tanpa matahari sampai kota berisi satu orang, mana yang paling"
+    },
+    {
+     "start": 1062,
+     "end": 1136,
+     "text": "ingin kamu tinggali selama seminggu?"
+    },
+    {
+     "start": 1136,
+     "end": 1300,
+     "text": "Tulis jawabanmu di komentar, aku penasaran siapa yang berani memilih kota bawah"
+    },
+    {
+     "start": 1300,
+     "end": 1313,
+     "text": "tanah."
+    }
+   ]
+  }
+ ],
+ "shortTotalFrames": 3480,
+ "shortSegments": [
+  {
+   "id": 1,
+   "start": 0,
+   "duration": 905,
+   "audio": "audio/seg-01.mp3",
+   "subs": [
+    {
+     "start": 0,
+     "end": 154,
+     "text": "Tidak ada satu pun jalan darat yang menghubungkan kota ini ke dunia luar."
+    },
+    {
+     "start": 154,
+     "end": 328,
+     "text": "Namanya Norilsk, di Siberia, Rusia, rumah bagi lebih dari 170 ribu orang yang hanya"
+    },
+    {
+     "start": 328,
+     "end": 469,
+     "text": "bisa keluar lewat pesawat, atau kapal saat sungainya tidak membeku."
+    },
+    {
+     "start": 469,
+     "end": 644,
+     "text": "Di musim dingin, suhunya bisa jatuh di bawah minus 50 derajat Celsius, cukup dingin"
+    },
+    {
+     "start": 644,
+     "end": 760,
+     "text": "untuk membuat napasmu berubah jadi kristal es di udara."
+    },
+    {
+     "start": 760,
+     "end": 905,
+     "text": "Kota sebesar ini, terputus total dari semua jalan raya di planet ini."
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "start": 905,
+   "duration": 798,
+   "audio": "audio/seg-23.mp3",
+   "subs": [
+    {
+     "start": 0,
+     "end": 158,
+     "text": "Whittier di Alaska mungkin kota dengan alamat paling simpel: hampir semua"
+    },
+    {
+     "start": 158,
+     "end": 277,
+     "text": "penduduknya tinggal di satu gedung 14 lantai yang sama."
+    },
+    {
+     "start": 277,
+     "end": 450,
+     "text": "Di dalam gedung itu ada apartemen, kantor pos, gereja, dan toko, jadi warga bisa"
+    },
+    {
+     "start": 450,
+     "end": 588,
+     "text": "menjalani hari tanpa keluar menghadapi cuaca Alaska yang brutal."
+    },
+    {
+     "start": 588,
+     "end": 754,
+     "text": "Bayangkan tinggal satu gedung dengan seluruh tetanggamu, karena memang itulah"
+    },
+    {
+     "start": 754,
+     "end": 798,
+     "text": "seluruh isi kotanya."
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "start": 1703,
+   "duration": 986,
+   "audio": "audio/seg-24.mp3",
+   "subs": [
+    {
+     "start": 0,
+     "end": 161,
+     "text": "Monowi di Amerika Serikat memecahkan rekor yang tidak akan bisa dikalahkan kota"
+    },
+    {
+     "start": 161,
+     "end": 238,
+     "text": "mana pun: penduduknya cuma satu orang."
+    },
+    {
+     "start": 238,
+     "end": 392,
+     "text": "Perempuan bernama Elsie Eiler tinggal sendirian di sana, dan karena cuma dia"
+    },
+    {
+     "start": 392,
+     "end": 555,
+     "text": "warganya, dia sekaligus menjadi wali kota, bendahara, dan pengelola perpustakaan"
+    },
+    {
+     "start": 555,
+     "end": 597,
+     "text": "bagi dirinya sendiri."
+    },
+    {
+     "start": 597,
+     "end": 752,
+     "text": "Satu-satunya bar di kota itu juga miliknya, dan dia memberi izin usaha untuk"
+    },
+    {
+     "start": 752,
+     "end": 811,
+     "text": "dirinya sendiri setiap tahun."
+    },
+    {
+     "start": 811,
+     "end": 969,
+     "text": "Dia bahkan membayar pajak kepada dirinya sendiri, supaya jalanan kotanya tetap"
+    },
+    {
+     "start": 969,
+     "end": 986,
+     "text": "terawat."
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "start": 2689,
+   "duration": 791,
+   "audio": "audio/seg-25.mp3",
+   "subs": [
+    {
+     "start": 0,
+     "end": 104,
+     "text": "Giethoorn di Belanda dijuluki desa tanpa jalan."
+    },
+    {
+     "start": 104,
+     "end": 280,
+     "text": "Di kawasan tuanya tidak ada jalan raya sama sekali, transportasinya lewat kanal,"
+    },
+    {
+     "start": 280,
+     "end": 441,
+     "text": "dengan perahu, jembatan kayu kecil, dan jalan setapak untuk pejalan kaki."
+    },
+    {
+     "start": 441,
+     "end": 620,
+     "text": "Di sana tidak ada suara klakson, yang ada hanya suara air dan perahu listrik yang"
+    },
+    {
+     "start": 620,
+     "end": 662,
+     "text": "nyaris tanpa bunyi."
+    },
+    {
+     "start": 662,
+     "end": 790,
+     "text": "Desa ini membuktikan kota modern tidak selalu butuh aspal."
+    }
+   ]
+  }
+ ]
+}
