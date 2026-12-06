@@ -6,6 +6,7 @@ import { DiagramShow } from "./DiagramShow";
 import { FinalVideo } from "./FinalVideo";
 import { ShortVideo } from "./ShortVideo";
 import { Short2MenitVideo, TOTAL2_FRAMES } from "./Short2Menit";
+import { VideoPanjang, LONG_TOTAL_FRAMES } from "./VideoPanjang";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -75,6 +76,17 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1440}
         height={2560}
+      />
+      {/* Full-length Remotion-first rebuild of Kisah Sejarah run3
+          (1920x1080 per the 2026-12-06 export rule for long videos).
+          No workflow job renders this yet — see render-long.mjs. */}
+      <Composition
+        id="VideoPanjang"
+        component={VideoPanjang}
+        durationInFrames={LONG_TOTAL_FRAMES}
+        fps={30}
+        width={1920}
+        height={1080}
       />
     </>
   );
