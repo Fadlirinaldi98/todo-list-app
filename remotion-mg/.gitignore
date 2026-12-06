@@ -1,0 +1,9 @@
+node_modules/
+.browser/
+.tmp/
+kisah-sejarah-run3/
+stills/
+out/
+*.log
+public/base/*.mp4
+!public/base/.gitkeep
