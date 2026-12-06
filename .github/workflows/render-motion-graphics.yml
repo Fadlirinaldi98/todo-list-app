@@ -17,6 +17,11 @@ on:
         required: false
         type: boolean
         default: false
+      render_long:
+        description: "Render video panjang Remotion-first VideoPanjang (1920x1080, 14:41)."
+        required: false
+        type: boolean
+        default: false
 
 jobs:
   render-motion-graphics:
@@ -203,5 +208,66 @@ jobs:
         with:
           name: short-tes-remotion
           path: remotion-mg/out/short-tes-remotion.mp4
+          retention-days: 30
+          compression-level: 0
+
+  # VIDEO PANJANG REMOTION-FIRST: komposisi VideoPanjang (1920x1080, 880,71 dtk).
+  # Jalan bila input render_long=true. Output dipecah 40MB agar bisa diunduh.
+  long:
+    if: ${{ inputs.render_long }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -1
+
+      - name: Install dependencies Remotion
+        working-directory: remotion-mg
+        run: npm ci
+
+      - name: Decode aset biner (.b64 -> file asli)
+        run: |
+          cd remotion-mg/public
+          find . -name '*.b64' | while read f; do base64 -d "$f" > "${f%.b64}"; done
+          find . -type f | sort
+
+      - name: Render VideoPanjang (1920x1080)
+        working-directory: remotion-mg
+        run: node render-long.mjs
+
+      - name: Verifikasi video panjang (1920x1080, ada audio, durasi ~880 dtk) + pecah 40MB
+        working-directory: remotion-mg
+        run: |
+          F=out/video-panjang-kisah-sejarah-run3.mp4
+          WH=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "$F")
+          AC=$(ffprobe -v error -select_streams a -show_entries stream=codec_name -of csv=p=0 "$F")
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$F")
+          echo "long: ukuran=$WH audio=$AC durasi=$DUR"
+          if [ "$WH" != "1920,1080" ]; then echo "ERROR: VideoPanjang bukan 1920x1080 ($WH)"; exit 1; fi
+          if [ -z "$AC" ]; then echo "ERROR: VideoPanjang tanpa audio"; exit 1; fi
+          ls -lh "$F"
+          cd out
+          sha256sum video-panjang-kisah-sejarah-run3.mp4 > video-panjang.sha256
+          split -b 41943040 -d -a 3 video-panjang-kisah-sejarah-run3.mp4 vp-part-
+          ls -lh vp-part-* video-panjang.sha256
+
+      - name: Upload artifact — video panjang (potongan 40MB + sha256)
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-panjang-kisah-sejarah-run3
+          path: |
+            remotion-mg/out/vp-part-*
+            remotion-mg/out/video-panjang.sha256
           retention-days: 30
           compression-level: 0
