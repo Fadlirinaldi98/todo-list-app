@@ -5,6 +5,7 @@ import { Emphasis } from "./Emphasis";
 import { DiagramShow } from "./DiagramShow";
 import { FinalVideo } from "./FinalVideo";
 import { ShortVideo } from "./ShortVideo";
+import { Short2MenitVideo, TOTAL2_FRAMES } from "./Short2Menit";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -48,8 +49,27 @@ export const RemotionRoot: React.FC = () => {
           durationInFrames: props.durationInFrames || 26422,
         })}
       />
+      {/* ShortSeg01 = the id the GitHub workflow's short job renders
+          (render-short.mjs). Since 2026-12-06 it carries the production
+          2-minute Short (seg-01..04); the 28.8s test is ShortSeg01Mini. */}
       <Composition
         id="ShortSeg01"
+        component={Short2MenitVideo}
+        durationInFrames={TOTAL2_FRAMES}
+        fps={30}
+        width={1440}
+        height={2560}
+      />
+      <Composition
+        id="Short2Menit"
+        component={Short2MenitVideo}
+        durationInFrames={TOTAL2_FRAMES}
+        fps={30}
+        width={1440}
+        height={2560}
+      />
+      <Composition
+        id="ShortSeg01Mini"
         component={ShortVideo}
         durationInFrames={865}
         fps={30}

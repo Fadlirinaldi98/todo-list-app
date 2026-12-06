@@ -58,28 +58,28 @@ for (let i = 0; i < WORDS.length; i += 5) {
 
 // --- Map geometry -------------------------------------------------------------
 // Fractions on the equirectangular Blue Marble (3840x1920, 2:1).
-const RUN = { fx: 0.86022, fy: 0.52528 }; // Pulau Run: 129.68E, 4.55S
-const MAN = { fx: 0.29447, fy: 0.27383 }; // Manhattan: 73.99W, 40.71N
+export const RUN = { fx: 0.86022, fy: 0.52528 }; // Pulau Run: 129.68E, 4.55S
+export const MAN = { fx: 0.29447, fy: 0.27383 }; // Manhattan: 73.99W, 40.71N
 const MAN_E = { fx: MAN.fx + 1, fy: MAN.fy }; // same point, eastward copy
-const INDO = { fx: 0.82778, fy: 0.51111 }; // Indonesia centre
+export const INDO = { fx: 0.82778, fy: 0.51111 }; // Indonesia centre
 const ROUTE_CTRL = { fx: 1.0774, fy: 0.2 }; // Pacific arc control point
 
-interface Cam {
+export interface Cam {
   cx: number;
   cy: number;
   dispW: number;
 }
-const project = (fx: number, fy: number, cam: Cam) => ({
+export const project = (fx: number, fy: number, cam: Cam) => ({
   x: (fx - cam.cx) * cam.dispW + 540,
   y: (fy - cam.cy) * (cam.dispW / 2) + 960,
 });
-const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-const easeIO = {
+export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+export const easeIO = {
   easing: Easing.inOut(Easing.cubic),
   extrapolateLeft: "clamp",
   extrapolateRight: "clamp",
 } as const;
-const easeO = {
+export const easeO = {
   easing: Easing.out(Easing.cubic),
   extrapolateLeft: "clamp",
   extrapolateRight: "clamp",
@@ -88,7 +88,7 @@ const easeO = {
 // World map strip: two copies side by side so the camera can pan eastward
 // past the antimeridian (Run -> Pacific -> Manhattan) without running off
 // the edge of the image. Children render INSIDE the strip (move with map).
-const WorldMap: React.FC<{
+export const WorldMap: React.FC<{
   cam: Cam;
   opacity?: number;
   children?: React.ReactNode;
@@ -136,7 +136,7 @@ const WorldMap: React.FC<{
 };
 
 // --- Highlight ellipse + label pin -------------------------------------------
-const GlowEllipse: React.FC<{
+export const GlowEllipse: React.FC<{
   x: number;
   y: number;
   w: number;
@@ -166,7 +166,7 @@ const GlowEllipse: React.FC<{
   );
 };
 
-const Pin: React.FC<{
+export const Pin: React.FC<{
   x: number;
   y: number;
   label: string;
@@ -250,7 +250,7 @@ const Pin: React.FC<{
 };
 
 // --- Shot A (0-175): Indonesia wide -> zoom to Banda on the world map --------
-const ShotA: React.FC = () => {
+export const ShotA: React.FC = () => {
   const frame = useCurrentFrame();
   const cam: Cam = {
     dispW: interpolate(frame, [0, 175], [8200, 14800], easeIO),
@@ -332,7 +332,7 @@ const AsterView: React.FC<{
   );
 };
 
-const ShotRun: React.FC = () => {
+export const ShotRun: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const pop = spring({
@@ -395,7 +395,7 @@ const SwapArrows: React.FC = () => (
   </svg>
 );
 
-const ShotPan: React.FC = () => {
+export const ShotPan: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const p = interpolate(frame, [12, 232], [0, 1], easeIO);
@@ -584,7 +584,7 @@ const ShotPan: React.FC = () => {
 };
 
 // --- Shot C (505-655): zoom to Manhattan, then aerial photo -------------------
-const ShotManhattan: React.FC = () => {
+export const ShotManhattan: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const cam: Cam = {
@@ -656,7 +656,7 @@ const ShotManhattan: React.FC = () => {
 };
 
 // --- Shot D (645-865): back to Run for the closing ----------------------------
-const ShotClosing: React.FC = () => {
+export const ShotClosing: React.FC = () => {
   const frame = useCurrentFrame();
   const cam: Cam = {
     dispW: interpolate(frame, [0, 80], [15000, 11800], easeIO),
@@ -689,7 +689,7 @@ const ShotClosing: React.FC = () => {
 };
 
 // --- Title pop (kept from the approved previous version) ----------------------
-const TitlePop: React.FC = () => {
+export const TitlePop: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const dur = 105;
@@ -765,7 +765,7 @@ const TitlePop: React.FC = () => {
 };
 
 // --- 1667 count-up badge -------------------------------------------------------
-const YearBadge: React.FC = () => {
+export const YearBadge: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const pop = spring({
@@ -837,7 +837,7 @@ const YearBadge: React.FC = () => {
 };
 
 // --- Nutmeg inset (seasoning, over the pan) ------------------------------------
-const NutmegInset: React.FC = () => {
+export const NutmegInset: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const pop = spring({
@@ -902,7 +902,7 @@ const NutmegInset: React.FC = () => {
 };
 
 // --- Breda pill ------------------------------------------------------------------
-const BredaPill: React.FC = () => {
+export const BredaPill: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const pop = spring({
@@ -969,7 +969,7 @@ const BredaPill: React.FC = () => {
 };
 
 // --- "27 kisah" badge --------------------------------------------------------------
-const KisahBadge: React.FC = () => {
+export const KisahBadge: React.FC = () => {
   const frame = useCurrentFrame();
   const opacity = Math.min(
     interpolate(frame, [0, 12], [0, 1], {
@@ -985,7 +985,9 @@ const KisahBadge: React.FC = () => {
     <div
       style={{
         position: "absolute",
-        bottom: 308,
+        // bottom 480 (was 308): the v3 subtitle band occupies top 1500..1648,
+        // i.e. bottom 272..420 — bottom 308 made the pill overlap the band.
+        bottom: 480,
         left: 0,
         right: 0,
         display: "flex",
@@ -1107,7 +1109,7 @@ const KaraokeSubtitles: React.FC = () => {
 };
 
 // --- Scale wrapper: design 1080x1920 -> render 1440x2560 --------------------
-const ScaleV: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+export const ScaleV: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <AbsoluteFill>
     <div
       style={{
