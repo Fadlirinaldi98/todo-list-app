@@ -20,11 +20,16 @@ import subtitles from "./long-subtitles.json";
 // ---------------------------------------------------------------------------
 // VideoPanjang — Kisah Sejarah Dunia run3, FULL-LENGTH Remotion-first rebuild
 // (user decision 2026-12-06 21:13 WIB: CapCut-base path CANCELLED).
-// 1920x1080, 30fps, 880.71s (26.422 frames). Visuals are 90% motion graphics:
-// animated satellite-map scenes (zoom/pan, glowing highlights, label pins,
-// dashed animated routes) and SVG/CSS object panels (temple, manuscript,
-// ship, letters, flag, stadium). Licensed photos / one stock clip appear only
-// as small framed inserts (~10% of runtime). Narration: per-segment MP3s in
+// 1920x1080, 30fps, 880.71s (26.422 frames). Visuals are 98% motion graphics
+// (user standard 2026-12-06 22:45 WIB): animated satellite-map scenes
+// (zoom/pan, glowing highlights, label pins, dashed animated routes) and
+// SVG/CSS object panels (temple, manuscript, ship, letters, flag, stadium).
+// Real photo/footage inserts are capped at 2% of runtime: only THREE remain —
+// Diponegoro painting (seg-14, 150f), Proklamasi photo (seg-21, 150f) and the
+// Pexels islands clip (seg-27, 150f) = 450f = 15.0s = 1.70%. Every other
+// former photo card is now an MgCard (pure SVG illustration, same caption and
+// timing). Insert cards NEVER enter the subtitle zone: every card's bottom
+// edge stays >= 200px above the frame bottom. Narration: per-segment MP3s in
 // public/long/, backsound looped at low volume. Subtitles: regular
 // sentence cues (long-subtitles.json, built from the locked segment texts,
 // proportional timing inside each segment). Overlay moments (LowerThird,
@@ -442,6 +447,416 @@ export const PhotoCard: React.FC<{
   );
 };
 
+// --- MG insert card (98% standard, 2026-12-06 22:45 WIB) ---------------------------
+// Pure motion-graphics replacement for the old framed photo cards: an animated
+// SVG illustration in the same framed card shell, same caption, same timing.
+// The card pops in with a spring, floats gently, the art slowly zooms and a
+// light shine sweeps across once. Placement rule: a card's bottom edge must
+// stay >= 200px above the frame bottom (never inside the subtitle zone).
+export const MgCard: React.FC<{
+  caption: string;
+  dur: number;
+  width?: number;
+  height?: number;
+  style?: React.CSSProperties;
+  bg: string;
+  children: React.ReactNode;
+}> = ({ caption, dur, width = 520, height = 330, style, bg, children }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const pop = spring({ fps, frame, config: { damping: 130, stiffness: 170 }, durationInFrames: 20 });
+  const fadeOut = interpolate(frame, [dur - 12, dur - 1], [1, 0], CL);
+  const opacity = Math.min(Math.max(0, pop), fadeOut);
+  const zoom = interpolate(frame, [0, dur], [1.0, 1.07], CL);
+  const floatY = Math.sin(frame / 24) * 5;
+  const shineX = interpolate(frame, [14, Math.min(dur - 10, 110)], [-35, 135], CL);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        width,
+        opacity,
+        transform: `scale(${interpolate(pop, [0, 1], [0.82, 1])}) rotate(-1.2deg) translateY(${floatY}px)`,
+        borderRadius: 14,
+        overflow: "hidden",
+        border: "3px solid rgba(255,255,255,0.85)",
+        boxShadow: "0 18px 50px rgba(0,0,0,0.6)",
+        backgroundColor: "#0a141f",
+        ...style,
+      }}
+    >
+      <div style={{ width, height, overflow: "hidden", position: "relative", background: bg }}>
+        <div style={{ position: "absolute", inset: 0, transform: `scale(${zoom})` }}>{children}</div>
+        <div
+          style={{
+            position: "absolute",
+            top: -20,
+            bottom: -20,
+            width: 90,
+            left: `${shineX}%`,
+            background: "linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.16) 50%, rgba(255,255,255,0) 100%)",
+            transform: "skewX(-14deg)",
+            pointerEvents: "none",
+          }}
+        />
+      </div>
+      <div
+        style={{
+          backgroundColor: "rgba(6,10,16,0.92)",
+          borderTop: `4px solid ${GOLD}`,
+          padding: "8px 16px 10px",
+          fontFamily: FONT,
+          fontWeight: 600,
+          fontSize: 20,
+          color: "#FFFFFF",
+        }}
+      >
+        {caption}
+      </div>
+    </div>
+  );
+};
+
+// --- MG glyph illustrations (SVG, viewBox 0 0 400 300, slice) -----------------------
+const glyphSvg = (children: React.ReactNode) => (
+  <svg width="100%" height="100%" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+    {children}
+  </svg>
+);
+
+// Seg-01: stylised old map of Manhattan c.1660 (Castello Plan as MG)
+const GlyphCastello: React.FC = () =>
+  glyphSvg(
+    <>
+      {Array.from({ length: 7 }).map((_, i) => (
+        <line key={`v${i}`} x1={40 + i * 55} y1={0} x2={40 + i * 55} y2={300} stroke="rgba(120,90,40,0.25)" strokeWidth={1.5} />
+      ))}
+      {Array.from({ length: 5 }).map((_, i) => (
+        <line key={`h${i}`} x1={0} y1={40 + i * 55} x2={400} y2={40 + i * 55} stroke="rgba(120,90,40,0.25)" strokeWidth={1.5} />
+      ))}
+      <path d="M 250 0 L 268 60 L 252 110 L 285 165 L 268 235 L 282 300 L 400 300 L 400 0 Z" fill="rgba(94,138,160,0.55)" />
+      <path d="M 250 0 L 268 60 L 252 110 L 285 165 L 268 235 L 282 300" fill="none" stroke="#7a5c22" strokeWidth={4} />
+      <path d="M 60 250 L 130 190 L 175 205 L 235 130" fill="none" stroke="#8a2f23" strokeWidth={3.5} strokeDasharray="10 8" />
+      <g transform="translate(238,128)">
+        <path d="M 0 -26 L 7 -8 L 26 -8 L 11 4 L 17 22 L 0 11 L -17 22 L -11 4 L -26 -8 L -7 -8 Z" fill={GOLD} stroke="#7a5c22" strokeWidth={2.5} />
+      </g>
+      <g transform="translate(72,66)" stroke="#7a5c22" fill="none" strokeWidth={2.5}>
+        <circle r={24} />
+        <path d="M 0 -32 L 6 0 L 0 32 L -6 0 Z" fill="#7a5c22" />
+        <path d="M -32 0 L 0 6 L 32 0 L 0 -6 Z" fill="#7a5c22" />
+      </g>
+      <text x={118} y={272} fontFamily={FONT} fontWeight={800} fontSize={30} fill="#6b4d15" letterSpacing={3}>
+        1660
+      </text>
+    </>
+  );
+
+// Seg-03: Yupa stone pillar (MG)
+const GlyphYupa: React.FC = () =>
+  glyphSvg(
+    <>
+      <path d="M 148 268 L 148 110 Q 148 36 200 30 Q 252 36 252 110 L 252 268 Z" fill="#77694f" stroke="rgba(0,0,0,0.5)" strokeWidth={4} />
+      <path d="M 162 258 L 162 112 Q 162 52 200 47 Q 238 52 238 112 L 238 258" fill="none" stroke="rgba(255,240,200,0.3)" strokeWidth={3} />
+      {[0, 1, 2, 3, 4, 5].map((r) => {
+        let d = `M 168 ${118 + r * 24}`;
+        for (let g = 0; g < 4; g++) d += ` q 9 -13 18 0 t 18 0`;
+        return <path key={r} d={d} fill="none" stroke="rgba(28,19,7,0.65)" strokeWidth={4} strokeLinecap="round" />;
+      })}
+      <circle cx={200} cy={82} r={13} fill="none" stroke="rgba(30,20,8,0.6)" strokeWidth={4} />
+      <rect x={128} y={264} width={144} height={16} rx={5} fill="#453723" />
+      <rect x={116} y={278} width={168} height={12} rx={5} fill="#382c19" />
+    </>
+  );
+
+// Seg-05: Borobudur ship relief, etched style (MG)
+const GlyphReliefShip: React.FC = () =>
+  glyphSvg(
+    <>
+      <g stroke="rgba(240,225,190,0.9)" fill="none" strokeWidth={4} strokeLinecap="round">
+        <path d="M 60 218 Q 200 252 340 218 L 316 248 Q 200 272 84 248 Z" />
+        <line x1={168} y1={212} x2={168} y2={84} />
+        <line x1={248} y1={214} x2={248} y2={112} />
+        <path d="M 168 84 L 168 206 L 262 206 Z" />
+        <path d="M 248 112 L 248 208 L 316 208 Z" />
+        <path d="M 168 100 L 96 206 L 168 206 Z" />
+        <path d="M 60 218 Q 40 196 34 172 Q 58 188 72 210 Z" />
+        <path d="M 340 218 Q 360 198 366 176 Q 342 190 328 210 Z" />
+      </g>
+      {[0, 1].map((r) => (
+        <path
+          key={r}
+          d={`M 30 ${262 + r * 16} q 22 -10 44 0 t 44 0 t 44 0 t 44 0 t 44 0 t 44 0 t 44 0`}
+          fill="none"
+          stroke="rgba(140,190,230,0.55)"
+          strokeWidth={3.5}
+          strokeLinecap="round"
+        />
+      ))}
+      <circle cx={332} cy={52} r={20} fill="none" stroke={GOLD} strokeWidth={4} opacity={0.9} />
+      <circle cx={332} cy={52} r={7} fill={GOLD} />
+    </>
+  );
+
+// Seg-07: lontar manuscript leaves (MG)
+const GlyphLontar: React.FC = () =>
+  glyphSvg(
+    <>
+      <defs>
+        <linearGradient id="leafL" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#c8a86a" />
+          <stop offset="100%" stopColor="#a37f42" />
+        </linearGradient>
+      </defs>
+      {[0, 1, 2].map((r) => (
+        <g key={r} transform={`rotate(${r === 1 ? 1.6 : r === 2 ? -1.2 : 0} 200 ${92 + r * 62})`}>
+          <rect x={36} y={66 + r * 62} width={328} height={44} rx={22} fill="url(#leafL)" stroke="rgba(60,40,10,0.6)" strokeWidth={2.5} />
+          {(() => {
+            let d = `M 62 ${90 + r * 62}`;
+            for (let g = 0; g < 9; g++) d += ` q 10 -12 20 0 t 20 0`;
+            return <path d={d} fill="none" stroke="rgba(52,34,8,0.75)" strokeWidth={3.5} strokeLinecap="round" />;
+          })()}
+          <circle cx={52} cy={88 + r * 62} r={5} fill="rgba(52,34,8,0.8)" />
+          <circle cx={348} cy={88 + r * 62} r={5} fill="rgba(52,34,8,0.8)" />
+        </g>
+      ))}
+      <circle cx={330} cy={248} r={24} fill="none" stroke={GOLD} strokeWidth={4} />
+      <circle cx={330} cy={248} r={9} fill={GOLD} />
+    </>
+  );
+
+// Seg-08: Mandar sailing boat (MG)
+const GlyphPelari: React.FC = () =>
+  glyphSvg(
+    <>
+      <g strokeLinecap="round">
+        <path d="M 196 44 L 196 196 L 316 196 Z" fill="rgba(240,235,220,0.92)" stroke="rgba(0,0,0,0.3)" strokeWidth={3} />
+        <path d="M 196 70 L 92 196 L 196 196 Z" fill="rgba(214,206,186,0.85)" stroke="rgba(0,0,0,0.3)" strokeWidth={3} />
+        <line x1={196} y1={40} x2={196} y2={204} stroke="#8a6f47" strokeWidth={7} />
+        <path d="M 62 204 Q 200 238 338 204 L 306 240 Q 200 262 94 240 Z" fill="#4a341f" stroke="rgba(0,0,0,0.4)" strokeWidth={3} />
+        <path d="M 196 44 L 330 200 M 196 44 L 84 200" stroke="rgba(230,225,210,0.55)" strokeWidth={2.5} />
+      </g>
+      {[0, 1].map((r) => (
+        <path
+          key={r}
+          d={`M 20 ${252 + r * 20} q 24 -11 48 0 t 48 0 t 48 0 t 48 0 t 48 0 t 48 0 t 48 0`}
+          fill="none"
+          stroke={r ? "rgba(79,195,247,0.4)" : "rgba(79,195,247,0.7)"}
+          strokeWidth={4}
+          strokeLinecap="round"
+        />
+      ))}
+    </>
+  );
+
+// Seg-09: pinisi under construction — ribs + scaffolding (MG)
+const GlyphPinisiBuild: React.FC = () =>
+  glyphSvg(
+    <>
+      <g stroke="#8a6f47" strokeWidth={5} strokeLinecap="round" opacity={0.85}>
+        <line x1={52} y1={52} x2={52} y2={252} />
+        <line x1={348} y1={52} x2={348} y2={252} />
+        <line x1={52} y1={86} x2={348} y2={86} />
+        <line x1={52} y1={252} x2={348} y2={252} />
+        <line x1={52} y1={252} x2={150} y2={86} />
+        <line x1={348} y1={252} x2={250} y2={86} />
+      </g>
+      <path d="M 78 176 Q 200 214 322 176 L 296 224 Q 200 250 104 224 Z" fill="none" stroke="#d8b078" strokeWidth={6} />
+      {[118, 158, 200, 242, 282].map((x, i) => (
+        <path key={i} d={`M ${x} ${196 - Math.abs(200 - x) * 0.16} L ${x} 236`} stroke="#b98d54" strokeWidth={5} strokeLinecap="round" />
+      ))}
+      <line x1={70} y1={238} x2={330} y2={238} stroke="#6d5330" strokeWidth={6} strokeLinecap="round" />
+      <g transform="translate(316,116) rotate(38)">
+        <rect x={-5} y={-34} width={10} height={30} rx={3} fill="#c9d4e6" />
+        <rect x={-3} y={-4} width={6} height={26} rx={3} fill="#8a6f47" />
+      </g>
+    </>
+  );
+
+// Seg-11: nutmeg fruit (MG)
+const GlyphNutmeg: React.FC = () =>
+  glyphSvg(
+    <>
+      <path d="M 200 30 Q 190 70 196 104" fill="none" stroke="#5d7a35" strokeWidth={6} strokeLinecap="round" />
+      <path d="M 196 62 Q 130 30 84 58 Q 128 96 190 82 Z" fill="#5d7a35" />
+      <path d="M 204 62 Q 272 26 318 56 Q 272 98 210 82 Z" fill="#6d8c40" />
+      <ellipse cx={200} cy={182} rx={86} ry={102} fill="#e8dcc0" stroke="rgba(90,70,30,0.5)" strokeWidth={3} />
+      <ellipse cx={200} cy={190} rx={56} ry={76} fill="#7a4a22" />
+      <g stroke="#d23b2e" strokeWidth={7} fill="none" strokeLinecap="round">
+        <path d="M 158 138 Q 200 168 242 138" />
+        <path d="M 150 182 Q 200 214 250 182" />
+        <path d="M 160 226 Q 200 252 240 226" />
+        <path d="M 176 122 Q 186 190 172 244" />
+        <path d="M 224 122 Q 214 190 228 244" />
+      </g>
+      <ellipse cx={200} cy={190} rx={26} ry={40} fill="#5d3416" />
+      <ellipse cx={190} cy={172} rx={8} ry={14} fill="rgba(255,235,200,0.35)" />
+    </>
+  );
+
+// Seg-12: clove sprig (MG)
+const GlyphClove: React.FC = () =>
+  glyphSvg(
+    <>
+      <path d="M 200 286 Q 196 190 200 96" fill="none" stroke="#5d7a35" strokeWidth={7} strokeLinecap="round" />
+      <path d="M 200 200 Q 150 168 118 172 M 200 168 Q 252 138 282 142 M 200 226 Q 258 200 292 208" fill="none" stroke="#5d7a35" strokeWidth={5} strokeLinecap="round" />
+      {[
+        { x: 200, y: 74, s: 1.15 },
+        { x: 112, y: 158, s: 0.95 },
+        { x: 288, y: 128, s: 0.95 },
+        { x: 298, y: 196, s: 0.8 },
+        { x: 148, y: 236, s: 0.8 },
+      ].map((b, i) => (
+        <g key={i} transform={`translate(${b.x},${b.y}) scale(${b.s})`}>
+          <path d="M 0 26 L 5 2 L -5 2 Z" fill="#8a5a30" />
+          <path d="M -13 -12 L 13 -12 M 0 -24 L 0 0" stroke="#a33327" strokeWidth={8} strokeLinecap="round" />
+          <circle cx={0} cy={-6} r={10} fill="#b8402f" />
+          <circle cx={0} cy={-6} r={4.5} fill="#e07856" />
+        </g>
+      ))}
+      {[
+        { x: 66, y: 66 },
+        { x: 338, y: 52 },
+        { x: 316, y: 250 },
+        { x: 74, y: 268 },
+      ].map((s, i) => (
+        <path key={i} d={`M ${s.x} ${s.y - 12} L ${s.x + 3.4} ${s.y - 3.4} L ${s.x + 12} ${s.y} L ${s.x + 3.4} ${s.y + 3.4} L ${s.x} ${s.y + 12} L ${s.x - 3.4} ${s.y + 3.4} L ${s.x - 12} ${s.y} L ${s.x - 3.4} ${s.y - 3.4} Z`} fill={GOLD} opacity={0.9} />
+      ))}
+    </>
+  );
+
+// Seg-15: gamelan kettle rack (MG)
+const GlyphGamelan: React.FC = () =>
+  glyphSvg(
+    <>
+      <rect x={52} y={196} width={296} height={20} rx={8} fill="#6d3b1f" />
+      <rect x={66} y={216} width={16} height={44} fill="#54300f" />
+      <rect x={318} y={216} width={16} height={44} fill="#54300f" />
+      <path d="M 52 196 L 76 118 L 324 118 L 348 196" fill="none" stroke="#8a4d24" strokeWidth={9} />
+      {[108, 200, 292].map((x, i) => (
+        <g key={i}>
+          <ellipse cx={x} cy={168} rx={40} ry={27} fill="#b8862e" stroke="rgba(60,35,5,0.6)" strokeWidth={3} />
+          <ellipse cx={x} cy={158} rx={17} ry={12} fill="#d9a83e" stroke="rgba(60,35,5,0.55)" strokeWidth={2.5} />
+          <circle cx={x} cy={155} r={5} fill="#f4cd6a" />
+        </g>
+      ))}
+      <g transform="translate(96,66) rotate(-32)">
+        <rect x={-4} y={-8} width={8} height={52} rx={4} fill="#8a6f47" />
+        <circle cx={0} cy={-16} r={13} fill="#a33327" />
+      </g>
+      <g transform="translate(308,60) rotate(28)">
+        <rect x={-4} y={-8} width={8} height={52} rx={4} fill="#8a6f47" />
+        <circle cx={0} cy={-16} r={13} fill="#a33327" />
+      </g>
+    </>
+  );
+
+// Seg-16: grave marker / nisan (MG)
+const GlyphNisan: React.FC = () =>
+  glyphSvg(
+    <>
+      <ellipse cx={200} cy={262} rx={130} ry={20} fill="rgba(20,40,22,0.55)" />
+      <path d="M 158 258 L 158 128 Q 158 66 200 60 Q 242 66 242 128 L 242 258 Z" fill="#8d8272" stroke="rgba(0,0,0,0.5)" strokeWidth={4} />
+      <path d="M 170 250 L 170 130 Q 170 80 200 75 Q 230 80 230 130 L 230 250" fill="none" stroke="rgba(255,245,220,0.3)" strokeWidth={3} />
+      {[0, 1, 2].map((r) => {
+        let d = `M 176 ${128 + r * 30}`;
+        for (let g = 0; g < 2; g++) d += ` q 7 -11 14 0 t 14 0`;
+        return <path key={r} d={d} fill="none" stroke="rgba(30,26,18,0.65)" strokeWidth={4} strokeLinecap="round" />;
+      })}
+      <circle cx={200} cy={102} r={9} fill="none" stroke="rgba(30,26,18,0.6)" strokeWidth={3.5} />
+      <rect x={138} y={254} width={124} height={13} rx={5} fill="#6e6353" />
+      {[
+        { x: 118, y: 252, c: "#e86a8a" },
+        { x: 282, y: 252, c: "#f2f2f2" },
+        { x: 258, y: 264, c: "#e86a8a" },
+      ].map((f, i) => (
+        <g key={i} transform={`translate(${f.x},${f.y})`}>
+          <path d="M 0 12 Q 2 2 0 -6" stroke="#4d7038" strokeWidth={3.5} fill="none" />
+          {[0, 72, 144, 216, 288].map((a) => (
+            <circle key={a} cx={Math.cos((a * Math.PI) / 180) * 7} cy={-10 + Math.sin((a * Math.PI) / 180) * 7} r={5.5} fill={f.c} />
+          ))}
+          <circle cx={0} cy={-10} r={3.6} fill={GOLD} />
+        </g>
+      ))}
+    </>
+  );
+
+// Seg-17: fountain pen nib + letter flourish (MG, Kartini's pen)
+const GlyphPen: React.FC = () =>
+  glyphSvg(
+    <>
+      <rect x={236} y={36} width={118} height={80} rx={8} fill="#efe7d3" stroke="rgba(90,70,40,0.5)" strokeWidth={3} transform="rotate(7 295 76)" />
+      <path d="M 252 62 L 330 88 M 250 84 L 316 104" stroke="rgba(40,50,80,0.55)" strokeWidth={4} strokeLinecap="round" />
+      <g transform="translate(150,168) rotate(38)">
+        <path d="M 0 -118 Q 34 -52 22 22 Q 12 62 0 84 Q -12 62 -22 22 Q -34 -52 0 -118 Z" fill={GOLD} stroke="#8a6d1f" strokeWidth={3.5} />
+        <circle cx={0} cy={6} r={8} fill="#2c2114" />
+        <line x1={0} y1={14} x2={0} y2={66} stroke="#2c2114" strokeWidth={4} />
+        <path d="M -20 -66 Q 0 -84 20 -66 M -24 -34 Q 0 -50 24 -34" fill="none" stroke="#8a6d1f" strokeWidth={3.5} />
+      </g>
+      <path d="M 196 252 q 26 -20 52 0 t 52 0 t 52 0" fill="none" stroke="rgba(230,235,245,0.85)" strokeWidth={4.5} strokeLinecap="round" />
+      <circle cx={196} cy={252} r={5} fill="rgba(230,235,245,0.9)" />
+    </>
+  );
+
+// Seg-22: hand stitching close-up (MG, Fatmawati)
+const GlyphStitch: React.FC = () =>
+  glyphSvg(
+    <>
+      <rect x={30} y={58} width={340} height={86} fill="#d23b2e" />
+      <rect x={30} y={144} width={340} height={86} fill="#f2ede2" />
+      <line x1={36} y1={144} x2={364} y2={144} stroke="#8a6f47" strokeWidth={5} strokeDasharray="16 11" />
+      <path d="M 268 96 Q 306 130 292 168 Q 282 196 306 224" fill="none" stroke="#d9d9d9" strokeWidth={3.5} />
+      <g transform="translate(292,168) rotate(24)">
+        <line x1={0} y1={0} x2={30} y2={-24} stroke="#e8e8e8" strokeWidth={5} strokeLinecap="round" />
+        <ellipse cx={33} cy={-27} rx={8} ry={5} fill="none" stroke="#e8e8e8" strokeWidth={3.5} />
+      </g>
+      <g transform="translate(82,238)">
+        <rect x={-26} y={-16} width={52} height={32} rx={6} fill="#8a6f47" />
+        <ellipse cx={0} cy={-16} rx={26} ry={7} fill="#a5854f" />
+        <path d="M -26 -4 L 26 -4 M -26 6 L 26 6" stroke="#d9c9a0" strokeWidth={3.5} />
+      </g>
+    </>
+  );
+
+// Seg-25: Gedung Merdeka facade + flags (MG)
+const GlyphGedung: React.FC = () =>
+  glyphSvg(
+    <>
+      {[96, 200, 304].map((x, i) => (
+        <g key={i}>
+          <line x1={x} y1={96} x2={x} y2={52} stroke="#c9d4e6" strokeWidth={3.5} />
+          <path d={`M ${x} 52 l 30 8 l -30 8 Z`} fill={["#FF8A3D", "#2e9e52", "#3a6fd8"][i]} />
+        </g>
+      ))}
+      <path d="M 60 148 L 200 96 L 340 148 Z" fill="#5d4a2f" stroke="rgba(0,0,0,0.45)" strokeWidth={3} />
+      <rect x={52} y={148} width={296} height={22} rx={5} fill="#77694f" />
+      {[86, 140, 194, 248, 302].map((x, i) => (
+        <rect key={i} x={x} y={170} width={17} height={86} rx={4} fill="#9a8a68" />
+      ))}
+      <rect x={46} y={256} width={308} height={15} rx={5} fill="#57492f" />
+      <rect x={182} y={204} width={36} height={52} rx={5} fill="#2c2114" stroke={GOLD} strokeWidth={2.5} />
+    </>
+  );
+
+// Seg-26: gold medal, Asian Games (MG)
+const GlyphMedal: React.FC = () =>
+  glyphSvg(
+    <>
+      <path d="M 158 18 L 200 108 L 186 118 L 128 30 Z" fill="#d23b2e" />
+      <path d="M 242 18 L 200 108 L 214 118 L 272 30 Z" fill="#f2ede2" />
+      <circle cx={200} cy={178} r={76} fill={GOLD} stroke="#a87f14" strokeWidth={5} />
+      <circle cx={200} cy={178} r={60} fill="none" stroke="rgba(120,84,10,0.55)" strokeWidth={3} />
+      <path d="M 200 140 L 211 166 L 239 167 L 217 184 L 225 211 L 200 196 L 175 211 L 183 184 L 161 167 L 189 166 Z" fill="#a87f14" />
+      {[
+        { x: 84, y: 96 },
+        { x: 316, y: 96 },
+        { x: 96, y: 232 },
+        { x: 304, y: 232 },
+      ].map((s, i) => (
+        <path key={i} d={`M ${s.x} ${s.y - 11} L ${s.x + 3} ${s.y - 3} L ${s.x + 11} ${s.y} L ${s.x + 3} ${s.y + 3} L ${s.x} ${s.y + 11} L ${s.x - 3} ${s.y + 3} L ${s.x - 11} ${s.y} L ${s.x - 3} ${s.y - 3} Z`} fill="#FFF3B0" opacity={0.95} />
+      ))}
+    </>
+  );
+
 // --- dark panel shell for object-based scenes --------------------------------------
 const PanelShell: React.FC<{ children: React.ReactNode; tint?: string }> = ({
   children,
@@ -797,14 +1212,16 @@ const Scene01: React.FC = () => {
         />
       </AbsoluteFill>
       <Sequence from={695} durationInFrames={130} layout="none">
-        <PhotoCard
-          src="long/photos/castello.jpg"
+        <MgCard
           caption="Peta Manhattan tahun 1660 — Rencana Castello"
           dur={130}
           width={520}
           height={372}
           style={{ left: 64, top: 108 }}
-        />
+          bg="linear-gradient(135deg, #e6d3a3 0%, #d3b878 55%, #c2a35e 100%)"
+        >
+          <GlyphCastello />
+        </MgCard>
       </Sequence>
       <Chip pop={ap(frame, 812, 832)} style={{ left: 90, bottom: 196 }}>
         Pulau Run — pulau pala mungil di ujung timur Nusantara
@@ -941,14 +1358,16 @@ const Scene03: React.FC = () => {
       <PinL pt={KUTAI} cam={cam} label="Kutai" sub="tepi Sungai Mahakam, Kalimantan Timur" pop={pinPop} />
       <YupaPanelL />
       <Sequence from={825} durationInFrames={140} layout="none">
-        <PhotoCard
-          src="long/photos/yupa.jpg"
-          caption="Prasasti Yupa Kutai — koleksi Museum Nasional"
+        <MgCard
+          caption="Prasasti Yupa Kutai"
           dur={140}
           width={520}
           height={300}
           style={{ right: 70, top: 118 }}
-        />
+          bg="radial-gradient(420px 260px at 50% 38%, #2c4258 0%, #12222f 75%)"
+        >
+          <GlyphYupa />
+        </MgCard>
       </Sequence>
     </WorldMapL>
   );
@@ -1151,14 +1570,16 @@ const Scene05: React.FC = () => {
         tanpa derek · tanpa mesin · tanpa baja
       </Chip>
       <Sequence from={760} durationInFrames={180} layout="none">
-        <PhotoCard
-          src="long/photos/ship_relief.jpg"
+        <MgCard
           caption="Relief kapal di dinding Borobudur"
           dur={180}
           width={500}
           height={330}
-          style={{ right: 70, bottom: 118 }}
-        />
+          style={{ right: 70, top: 470 }}
+          bg="linear-gradient(150deg, #4c4132 0%, #37291a 60%, #2a1f12 100%)"
+        >
+          <GlyphReliefShip />
+        </MgCard>
       </Sequence>
     </AbsoluteFill>
   );
@@ -1295,14 +1716,16 @@ const Scene07: React.FC = () => {
         tanpa naskah ini, kisah Majapahit hilang ditelan waktu
       </Chip>
       <Sequence from={560} durationInFrames={200} layout="none">
-        <PhotoCard
-          src="long/photos/negarakertagama.jpg"
+        <MgCard
           caption="Naskah Negarakertagama"
           dur={200}
           width={430}
           height={352}
           style={{ right: 90, top: 170 }}
-        />
+          bg="radial-gradient(400px 300px at 50% 40%, #33270f 0%, #1c1408 78%)"
+        >
+          <GlyphLontar />
+        </MgCard>
       </Sequence>
     </AbsoluteFill>
   );
@@ -1359,14 +1782,16 @@ const Scene08: React.FC = () => {
         labelBelow
       />
       <Sequence from={630} durationInFrames={170} layout="none">
-        <PhotoCard
-          src="long/photos/pelari.jpg"
+        <MgCard
           caption="Kapal layar Mandar — Pelari, Sulawesi"
           dur={170}
           width={520}
           height={352}
           style={{ left: 70, top: 110 }}
-        />
+          bg="linear-gradient(160deg, #173d5c 0%, #0d2740 60%, #081a2e 100%)"
+        >
+          <GlyphPelari />
+        </MgCard>
       </Sequence>
     </WorldMapL>
   );
@@ -1454,14 +1879,16 @@ const Scene09: React.FC = () => {
         UNESCO — Warisan Budaya Takbenda Dunia
       </Chip>
       <Sequence from={690} durationInFrames={180} layout="none">
-        <PhotoCard
-          src="long/photos/pinisi_build.jpg"
+        <MgCard
           caption="Pembangunan pinisi di Sulawesi Selatan"
           dur={180}
           width={500}
           height={300}
-          style={{ right: 70, bottom: 118 }}
-        />
+          style={{ right: 70, top: 250 }}
+          bg="linear-gradient(150deg, #3a2c17 0%, #241a0d 65%, #170f06 100%)"
+        >
+          <GlyphPinisiBuild />
+        </MgCard>
       </Sequence>
     </PanelShell>
   );
@@ -1566,14 +1993,16 @@ const Scene11: React.FC = () => {
         satu muatan penuh = kaya seumur hidup
       </Chip>
       <Sequence from={55} durationInFrames={115} layout="none">
-        <PhotoCard
-          src="short/wk_nutmeg.jpg"
+        <MgCard
           caption="Pala — hanya tumbuh di Kepulauan Banda"
           dur={115}
           width={400}
           height={520}
           style={{ right: 70, top: 104 }}
-        />
+          bg="radial-gradient(360px 460px at 50% 42%, #2e4a26 0%, #16260f 78%)"
+        >
+          <GlyphNutmeg />
+        </MgCard>
       </Sequence>
     </WorldMapL>
   );
@@ -1631,14 +2060,16 @@ const Scene12: React.FC = () => {
         dua kerajaan kecil — pemain kelas dunia
       </Chip>
       <Sequence from={480} durationInFrames={180} layout="none">
-        <PhotoCard
-          src="short/ai-ternate.webp"
+        <MgCard
           caption="Cengkeh Maluku — harganya menyaingi emas"
           dur={180}
           width={520}
           height={300}
-          style={{ right: 70, bottom: 118 }}
-        />
+          style={{ right: 70, top: 118 }}
+          bg="radial-gradient(420px 260px at 50% 42%, #2c4423 0%, #131f0e 78%)"
+        >
+          <GlyphClove />
+        </MgCard>
       </Sequence>
     </WorldMapL>
   );
@@ -1701,11 +2132,11 @@ const Scene14: React.FC = () => {
       <Chip pop={ap(frame, 800, 824)} style={{ left: 90, bottom: 128 }} fontSize={23}>
         ditangkap lewat tipu muslihat perundingan — bukan di medan perang
       </Chip>
-      <Sequence from={540} durationInFrames={180} layout="none">
+      <Sequence from={540} durationInFrames={150} layout="none">
         <PhotoCard
           src="long/photos/diponegoro.jpg"
           caption="Penangkapan Diponegoro — lukisan Raden Saleh"
-          dur={180}
+          dur={150}
           width={540}
           height={342}
           style={{ right: 70, top: 110 }}
@@ -1783,14 +2214,16 @@ const Scene15: React.FC = () => {
         naskah kuno · gamelan · benda pusaka Jawa
       </Chip>
       <Sequence from={630} durationInFrames={180} layout="none">
-        <PhotoCard
-          src="long/photos/radya.jpg"
+        <MgCard
           caption="Museum Radya Pustaka, Surakarta"
           dur={180}
           width={370}
-          height={430}
-          style={{ right: 80, bottom: 170 }}
-        />
+          height={300}
+          style={{ right: 80, top: 300 }}
+          bg="linear-gradient(150deg, #3d2c14 0%, #241806 70%)"
+        >
+          <GlyphGamelan />
+        </MgCard>
       </Sequence>
     </AbsoluteFill>
   );
@@ -1823,14 +2256,16 @@ const Scene16: React.FC = () => {
         labelBelow
       />
       <Sequence from={745} durationInFrames={170} layout="none">
-        <PhotoCard
-          src="long/photos/cutnyak.jpg"
+        <MgCard
           caption="Makam Cut Nyak Dien di Sumedang"
           dur={170}
           width={500}
           height={332}
-          style={{ left: 70, bottom: 118 }}
-        />
+          style={{ left: 70, top: 110 }}
+          bg="linear-gradient(160deg, #274435 0%, #14231a 65%, #0b1710 100%)"
+        >
+          <GlyphNisan />
+        </MgCard>
       </Sequence>
     </WorldMapL>
   );
@@ -1897,14 +2332,16 @@ const Scene17: React.FC = () => {
         HABIS GELAP TERBITLAH TERANG — surat-suratnya jadi buku
       </Chip>
       <Sequence from={600} durationInFrames={170} layout="none">
-        <PhotoCard
-          src="long/photos/kartini.jpg"
+        <MgCard
           caption="Raden Ajeng Kartini"
           dur={170}
           width={330}
           height={428}
           style={{ right: 80, top: 250 }}
-        />
+          bg="radial-gradient(300px 380px at 50% 40%, #31456b 0%, #141f33 78%)"
+        >
+          <GlyphPen />
+        </MgCard>
       </Sequence>
     </PanelShell>
   );
@@ -2162,11 +2599,11 @@ const Scene21: React.FC = () => {
       <Chip pop={ap(frame, 690, 714)} style={{ left: 90, bottom: 140 }} fontSize={24}>
         disusun semalaman di rumah Laksamana Maeda, Jakarta
       </Chip>
-      <Sequence from={590} durationInFrames={180} layout="none">
+      <Sequence from={590} durationInFrames={150} layout="none">
         <PhotoCard
           src="long/photos/proklamasi.jpg"
           caption="Pembacaan Proklamasi — Pegangsaan Timur, Jakarta"
-          dur={180}
+          dur={150}
           width={540}
           height={382}
           style={{ right: 70, top: 118 }}
@@ -2217,14 +2654,16 @@ const Scene22: React.FC = () => {
         kainnya diperoleh dengan susah payah, dijahit dalam waktu singkat
       </Chip>
       <Sequence from={570} durationInFrames={170} layout="none">
-        <PhotoCard
-          src="long/photos/fatmawati.jpg"
+        <MgCard
           caption="Fatmawati Soekarno"
           dur={170}
           width={320}
           height={402}
           style={{ right: 80, top: 118 }}
-        />
+          bg="linear-gradient(150deg, #40222a 0%, #220f16 70%)"
+        >
+          <GlyphStitch />
+        </MgCard>
       </Sequence>
     </PanelShell>
   );
@@ -2343,14 +2782,16 @@ const Scene25: React.FC = () => {
         melahirkan Dasasila Bandung — cikal bakal Gerakan Non-Blok
       </Chip>
       <Sequence from={545} durationInFrames={160} layout="none">
-        <PhotoCard
-          src="long/photos/kaa.jpg"
+        <MgCard
           caption="Konferensi Asia-Afrika — Bandung, 1955"
           dur={160}
           width={520}
           height={368}
           style={{ right: 70, top: 110 }}
-        />
+          bg="linear-gradient(150deg, #31435f 0%, #16222f 70%)"
+        >
+          <GlyphGedung />
+        </MgCard>
       </Sequence>
     </WorldMapL>
   );
@@ -2409,14 +2850,16 @@ const Scene26: React.FC = () => {
         negeri yang baru 17 tahun merdeka menggelar pesta olahraga terbesar di Asia
       </Chip>
       <Sequence from={555} durationInFrames={150} layout="none">
-        <PhotoCard
-          src="long/photos/gbk.jpg"
+        <MgCard
           caption="Stadion Utama Gelora Bung Karno, Jakarta"
           dur={150}
           width={780}
           height={188}
-          style={{ left: 570, bottom: 160 }}
-        />
+          style={{ left: 570, bottom: 210 }}
+          bg="radial-gradient(500px 200px at 50% 45%, #1d4630 0%, #0d2417 78%)"
+        >
+          <GlyphMedal />
+        </MgCard>
       </Sequence>
     </PanelShell>
   );
