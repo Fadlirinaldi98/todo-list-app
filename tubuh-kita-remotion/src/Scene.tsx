@@ -138,15 +138,30 @@ export const Headline: React.FC<{ cfg: SegCfg; seg: number; layout: "long" | "sh
   );
 };
 
-// ---------- photo / AI image card (the ~10% real-media element) ----------
-export const ImageCard: React.FC<{ cfg: SegCfg; dur: number; layout: "long" | "short" }> = ({ cfg, dur, layout }) => {
+// ---------- photo / AI image card (real-media insert, ≤2% of runtime) ----------
+// 98% motion-graphics standard (user, 2026-12-06 22:48 WIB): image inserts may
+// total at most 2% of the runtime (long ≤17.8s of 889s; short ≤2.5s of 124s),
+// so only the strongest moments keep a card, inside these segment-local frame
+// windows: long seg-01 (hook) + seg-27 (closing) = 17.0s; short seg-01 = 2.4s.
+// Position (user, 2026-12-06 22:44 WIB): cards sit HIGH — bottom edge incl. the
+// entry dip stays above the subtitle zone (long: bottom 280 → edge y=800,
+// dip 870 < 890; short: bottom 800 → edge y=1760 = 68.8%, dip 1830 = 71.5%).
+const CARD_WINDOWS: Record<"long" | "short", Record<number, [number, number]>> = {
+  long: { 1: [240, 495], 27: [300, 555] },
+  short: { 1: [240, 312] },
+};
+
+export const ImageCard: React.FC<{ cfg: SegCfg; seg: number; dur: number; layout: "long" | "short" }> = ({ cfg, seg, dur, layout }) => {
   const frame = useCurrentFrame();
   const { fps, width } = useVideoConfig();
   if (!cfg.image) return null;
-  const start = Math.round(dur * 0.16);
-  const end = Math.round(dur * 0.94);
+  const win = CARD_WINDOWS[layout][seg];
+  if (!win) return null;
+  const start = win[0];
+  const end = Math.min(win[1], dur);
   if (frame < start || frame > end) return null;
   const s = spring({ frame: frame - start, fps, config: { damping: 17, stiffness: 110 } });
+  const fadeOut = Math.min(1, Math.max(0, (end - frame) / 15));
   const breathe = 1 + 0.035 * ((frame - start) / Math.max(1, end - start));
   const long = layout === "long";
   const w = long ? 620 : 900;
@@ -156,7 +171,7 @@ export const ImageCard: React.FC<{ cfg: SegCfg; dur: number; layout: "long" | "s
       style={{
         position: "absolute",
         right: long ? 80 : (width - w) / 2,
-        bottom: long ? 190 : 560,
+        bottom: long ? 280 : 800,
         width: w,
         height: h,
         borderRadius: 26,
@@ -164,7 +179,7 @@ export const ImageCard: React.FC<{ cfg: SegCfg; dur: number; layout: "long" | "s
         border: `4px solid ${cfg.accent}`,
         boxShadow: `0 0 44px ${cfg.accent}66, 0 24px 60px rgba(0,0,0,.55)`,
         transform: `translateY(${(1 - s) * 70}px) scale(${0.94 + 0.06 * s})`,
-        opacity: s,
+        opacity: s * fadeOut,
       }}
     >
       <Img
@@ -243,7 +258,7 @@ export const SignalPath: React.FC<{ cfg: SegCfg; layout: "long" | "short" }> = (
   const W = long ? 1500 : 1180;
   const H = 300;
   const left = long ? 110 : (width - W) / 2;
-  const top = long ? 560 : 1080;
+  const top = long ? 560 : 880;
   const pts: string[] = [];
   for (let x = 0; x <= W; x += 30) {
     const y = H / 2 + Math.sin(x / 130) * 78 * Math.sin(x / 420 + 1);
@@ -306,10 +321,10 @@ export const Blocks: React.FC<{ cfg: SegCfg; layout: "long" | "short" }> = ({ cf
   const frame = useCurrentFrame();
   const { width } = useVideoConfig();
   const long = layout === "long";
-  const cols = 6, rowsN = 3, cell = long ? 108 : 128, gap = 14;
+  const cols = 6, rowsN = 3, cell = long ? 84 : 128, gap = long ? 12 : 14;
   const W = cols * (cell + gap);
   const left = long ? 110 : (width - W) / 2;
-  const top = long ? 580 : 1120;
+  const top = long ? 535 : 1120;
   const rand = rng(606);
   const tiles = Array.from({ length: cols * rowsN }, (_, i) => ({
     dx: (rand() - 0.5) * 420,
@@ -343,7 +358,7 @@ export const Blocks: React.FC<{ cfg: SegCfg; layout: "long" | "short" }> = ({ cf
           />
         );
       })}
-      <div style={{ position: "absolute", left: 0, top: rowsN * (cell + gap) + 26, fontFamily: FONT, fontWeight: 700, fontSize: long ? 30 : 34, color: "#C7D2FE" }}>
+      <div style={{ position: "absolute", left: 0, top: rowsN * (cell + gap) + 26, width: long ? 920 : undefined, fontFamily: FONT, fontWeight: 700, fontSize: long ? 30 : 34, color: "#C7D2FE" }}>
         🧩 Potongan ingatan disusun ulang setiap kali diingat
       </div>
     </div>
@@ -358,7 +373,7 @@ export const Wave: React.FC<{ cfg: SegCfg; seg: number; layout: "long" | "short"
   const n = 42, bw = long ? 30 : 24, gap = long ? 13 : 12;
   const W = n * (bw + gap);
   const left = long ? 110 : (width - W) / 2;
-  const top = long ? 640 : 1180;
+  const top = long ? 550 : 1180;
   const music = seg === 14;
   return (
     <div style={{ position: "absolute", left, top }}>
@@ -412,7 +427,7 @@ export const Illusion: React.FC<{ cfg: SegCfg; layout: "long" | "short" }> = ({ 
   const long = layout === "long";
   const W = long ? 1150 : 1120;
   const left = long ? 110 : (width - W) / 2;
-  const top = long ? 600 : 1150;
+  const top = long ? 490 : 1150;
   const showEqual = (frame % 300) > 210;
   const line = (y: number, flip: boolean) => (
     <g>
@@ -465,13 +480,14 @@ export const BodyMap: React.FC<{ cfg: SegCfg; seg: number; layout: "long" | "sho
   const frame = useCurrentFrame();
   const long = layout === "long";
   const left = long ? 210 : 170;
-  const top = long ? 430 : 900;
+  const top = long ? 370 : 900;
+  const S = long ? 470 : 560;
   const phantom = seg === 21;
   const glow = 0.45 + 0.4 * Math.sin(frame * 0.1);
   const handX = phantom ? 330 : 300 + Math.sin(frame * 0.05) * 26;
   return (
     <div style={{ position: "absolute", left, top }}>
-      <svg width={560} height={560} viewBox="0 0 560 560">
+      <svg width={S} height={S} viewBox="0 0 560 560">
         <circle cx={280} cy={86} r={58} fill="#1B2766" stroke="#5B7FFF" strokeWidth={4} />
         <path d="M280 150 C214 150 196 210 200 300 L206 470 C207 506 240 520 254 486 L262 380 L270 520 C272 556 306 556 308 520 L316 380 L324 486 C338 520 371 506 372 470 L378 300 C382 210 346 150 280 150 Z" fill="#1B2766" stroke="#5B7FFF" strokeWidth={4} />
         {/* highlighted hand */}
@@ -484,7 +500,7 @@ export const BodyMap: React.FC<{ cfg: SegCfg; seg: number; layout: "long" | "sho
           </g>
         )}
       </svg>
-      <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: long ? 30 : 34, color: "#C7D2FE", marginTop: 6, width: 560, textAlign: "center" }}>
+      <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: long ? 30 : 34, color: "#C7D2FE", marginTop: 6, width: long ? 900 : 560, marginLeft: long ? -215 : 0, textAlign: "center" }}>
         {phantom ? "🗺️ Peta tubuh di otak tetap menyala" : "🛡️ Otak tahu itu sentuhanmu — sensasi diredam"}
       </div>
     </div>
@@ -499,7 +515,7 @@ export const Scent: React.FC<{ cfg: SegCfg; layout: "long" | "short" }> = ({ cfg
   const W = long ? 1250 : 1150;
   const H = 340;
   const left = long ? 100 : (width - W) / 2;
-  const top = long ? 590 : 1130;
+  const top = long ? 520 : 1130;
   const pathY = (x: number) => H / 2 - Math.sin(x / 190) * 66 - x * 0.045;
   return (
     <div style={{ position: "absolute", left, top }}>
@@ -616,9 +632,9 @@ export const ChipVsBrain: React.FC<{ cfg: SegCfg; layout: "long" | "short" }> = 
 export const FaceScan: React.FC<{ cfg: SegCfg; seg: number; layout: "long" | "short" }> = ({ cfg, seg, layout }) => {
   const frame = useCurrentFrame();
   const long = layout === "long";
-  const size = long ? 430 : 470;
+  const size = long ? 380 : 470;
   const left = long ? 170 : 130;
-  const top = long ? 500 : 1010;
+  const top = long ? 455 : 1010;
   const scanY = ((frame * 3.4) % (size + 80)) - 40;
   const corner = (x: number, y: number, dx: number, dy: number) => (
     <path d={`M${x + dx * 64},${y} L${x},${y} L${x},${y + dy * 64}`} fill="none" stroke={cfg.accent} strokeWidth={9} strokeLinecap="round" />
@@ -634,7 +650,7 @@ export const FaceScan: React.FC<{ cfg: SegCfg; seg: number; layout: "long" | "sh
         {corner(6, 6, 1, 1)}{corner(size - 6, 6, -1, 1)}{corner(6, size - 6, 1, -1)}{corner(size - 6, size - 6, -1, -1)}
         <rect x={14} y={scanY} width={size - 28} height={6} fill={cfg.accent} opacity={0.9} style={{ filter: `drop-shadow(0 0 12px ${cfg.accent})` }} />
       </svg>
-      <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: long ? 30 : 34, color: "#C7D2FE", width: size, textAlign: "center", marginTop: 8 }}>
+      <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: long ? 30 : 34, color: "#C7D2FE", width: long ? 700 : size, marginLeft: long ? -160 : 0, textAlign: "center", marginTop: 8 }}>
         {seg === 10 ? "👁️ Mata · hidung · mulut dibaca sekaligus" : "🙂 Senyum tertahan pun terbaca"}
       </div>
     </div>
@@ -647,9 +663,9 @@ export const Nose: React.FC<{ cfg: SegCfg; layout: "long" | "short" }> = ({ cfg,
   const { width } = useVideoConfig();
   const long = layout === "long";
   const W = long ? 980 : 1040;
-  const H = long ? 400 : 430;
+  const H = long ? 380 : 430;
   const left = long ? 110 : (width - W) / 2;
-  const top = long ? 580 : 1100;
+  const top = long ? 490 : 1100;
   const noseOpacity = frame % 300 < 70 ? 0.95 : 0.13; // noticed briefly, then filtered out
   return (
     <div style={{ position: "absolute", left, top, width: W, height: H, borderRadius: 28, border: "4px dashed #46589F", background: "rgba(16,24,66,.55)", overflow: "hidden" }}>

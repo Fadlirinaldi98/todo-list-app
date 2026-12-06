@@ -63,7 +63,7 @@ export const SegmentScene: React.FC<{
       />
       <SceneVisual cfg={cfg} seg={seg} layout={layout} />
       <BigOverlay cfg={cfg} layout={layout} />
-      <ImageCard cfg={cfg} dur={dur} layout={layout} />
+      <ImageCard cfg={cfg} seg={seg} dur={dur} layout={layout} />
       <Headline cfg={cfg} seg={seg} layout={layout} />
     </AbsoluteFill>
   );
