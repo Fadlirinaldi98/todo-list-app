@@ -1,0 +1,193 @@
+{
+ "fps": 30,
+ "totalFrames": 3600,
+ "totalSec": 120.0,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "dur": 12.123,
+   "audio": "audio/seg-01.mp3",
+   "text": "Stop scroll dulu, bestie! Kaos V-neck adem ini harganya cuma dua puluh sembilan ribu rupiah. Iya, kamu nggak salah dengar — dua puluh sembilan ribu!",
+   "cues": [
+    {
+     "start": 0.0,
+     "dur": 2.076,
+     "text": "Stop scroll dulu, bestie!"
+    },
+    {
+     "start": 2.076,
+     "dur": 5.48,
+     "text": "Kaos V-neck adem ini harganya cuma dua puluh sembilan ribu rupiah."
+    },
+    {
+     "start": 7.556,
+     "dur": 4.567,
+     "text": "Iya, kamu nggak salah dengar — dua puluh sembilan ribu!"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "start": 12.423,
+   "dur": 16.375,
+   "audio": "audio/seg-02.mp3",
+   "text": "Kenalin, ini Kaos Wanita V-Neck dari toko BAKUL BAJU WANITA di Shopee. Potongan V-neck-nya bikin area leher kelihatan lebih jenjang, dan tampilannya langsung terlihat manis tanpa perlu aksesori berlebihan.",
+   "cues": [
+    {
+     "start": 12.423,
+     "dur": 5.619,
+     "text": "Kenalin, ini Kaos Wanita V-Neck dari toko BAKUL BAJU WANITA di Shopee."
+    },
+    {
+     "start": 18.042,
+     "dur": 10.756,
+     "text": "Potongan V-neck-nya bikin area leher kelihatan lebih jenjang, dan tampilannya langsung terlihat manis tanpa perlu aksesori berlebihan."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "start": 29.098,
+   "dur": 12.219,
+   "audio": "audio/seg-03.mp3",
+   "text": "Sesuai namanya, bahan kaos ini stretchy. Artinya bahannya lentur ngikutin gerak badan kamu, nggak kaku, dan nggak bikin sesak waktu dipakai aktivitas seharian.",
+   "cues": [
+    {
+     "start": 29.098,
+     "dur": 3.093,
+     "text": "Sesuai namanya, bahan kaos ini stretchy."
+    },
+    {
+     "start": 32.191,
+     "dur": 9.126,
+     "text": "Artinya bahannya lentur ngikutin gerak badan kamu, nggak kaku, dan nggak bikin sesak waktu dipakai aktivitas seharian."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "start": 41.617,
+   "dur": 11.251,
+   "audio": "audio/seg-04.mp3",
+   "text": "Dan yang paling penting buat cuaca kita: kaos ini adem. Dipakai di rumah santai enak, dipakai keluar jalan juga tetap nyaman karena nggak bikin gerah.",
+   "cues": [
+    {
+     "start": 41.617,
+     "dur": 4.153,
+     "text": "Dan yang paling penting buat cuaca kita: kaos ini adem."
+    },
+    {
+     "start": 45.77,
+     "dur": 7.098,
+     "text": "Dipakai di rumah santai enak, dipakai keluar jalan juga tetap nyaman karena nggak bikin gerah."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "start": 53.168,
+   "dur": 11.737,
+   "audio": "audio/seg-05.mp3",
+   "text": "Soal gaya, V-neck itu paling gampang diselamatkan. Padukan sama jeans favorit kamu buat look santai, atau sama rok buat tampilan yang lebih feminin.",
+   "cues": [
+    {
+     "start": 53.168,
+     "dur": 3.992,
+     "text": "Soal gaya, V-neck itu paling gampang diselamatkan."
+    },
+    {
+     "start": 57.16,
+     "dur": 7.745,
+     "text": "Padukan sama jeans favorit kamu buat look santai, atau sama rok buat tampilan yang lebih feminin."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "start": 65.205,
+   "dur": 12.652,
+   "audio": "audio/seg-06.mp3",
+   "text": "Mau dipakai kuliah, kerja santai, atau sekadar ngopi bareng teman, kaos ini masuk ke semua suasana. Dilapis outer atau cardigan pun tetap kelihatan rapi.",
+   "cues": [
+    {
+     "start": 65.205,
+     "dur": 8.24,
+     "text": "Mau dipakai kuliah, kerja santai, atau sekadar ngopi bareng teman, kaos ini masuk ke semua suasana."
+    },
+    {
+     "start": 73.445,
+     "dur": 4.412,
+     "text": "Dilapis outer atau cardigan pun tetap kelihatan rapi."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "start": 78.157,
+   "dur": 12.699,
+   "audio": "audio/seg-07.mp3",
+   "text": "Sekarang dengar baik-baik harganya: cuma dua puluh sembilan ribu rupiah. Sudah ada dua puluh tiga pembeli yang checkout duluan, jadi jangan sampai kamu cuma jadi penonton.",
+   "cues": [
+    {
+     "start": 78.157,
+     "dur": 5.378,
+     "text": "Sekarang dengar baik-baik harganya: cuma dua puluh sembilan ribu rupiah."
+    },
+    {
+     "start": 83.535,
+     "dur": 7.321,
+     "text": "Sudah ada dua puluh tiga pembeli yang checkout duluan, jadi jangan sampai kamu cuma jadi penonton."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "start": 91.156,
+   "dur": 14.923,
+   "audio": "audio/seg-08.mp3",
+   "text": "Link produknya sudah aku taruh di deskripsi video ini — klik, pilih, checkout. Stok bisa habis kapan aja. Follow Gaya Wanita Hari Ini, karena racun fashion wanita berikutnya sudah antri buat kamu!",
+   "cues": [
+    {
+     "start": 91.156,
+     "dur": 6.0,
+     "text": "Link produknya sudah aku taruh di deskripsi video ini — klik, pilih, checkout."
+    },
+    {
+     "start": 97.156,
+     "dur": 2.0,
+     "text": "Stok bisa habis kapan aja."
+    },
+    {
+     "start": 99.156,
+     "dur": 6.923,
+     "text": "Follow Gaya Wanita Hari Ini, karena racun fashion wanita berikutnya sudah antri buat kamu!"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "start": 106.379,
+   "dur": 13.038,
+   "audio": "audio/seg-09.mp3",
+   "text": "Ingat ya: kaos adem, bahan stretchy, model V-neck yang manis — semuanya cuma dua puluh sembilan ribu. Link-nya di deskripsi. Sampai jumpa di racun fashion berikutnya!",
+   "cues": [
+    {
+     "start": 106.379,
+     "dur": 8.03,
+     "text": "Ingat ya: kaos adem, bahan stretchy, model V-neck yang manis — semuanya cuma dua puluh sembilan ribu."
+    },
+    {
+     "start": 114.408,
+     "dur": 1.749,
+     "text": "Link-nya di deskripsi."
+    },
+    {
+     "start": 116.157,
+     "dur": 3.26,
+     "text": "Sampai jumpa di racun fashion berikutnya!"
+    }
+   ]
+  }
+ ]
+}
