@@ -1,0 +1,118 @@
+name: Render Tekno Masa Depan run1 — Remotion-first (1080p + Short 2K)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "tekno-masa-depan-remotion/RENDER_ME.txt"
+
+permissions:
+  contents: write
+
+jobs:
+  render-long:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install ffmpeg (untuk verifikasi)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -1
+      - name: Install dependencies Remotion
+        working-directory: tekno-masa-depan-remotion
+        run: npm ci
+      - name: Decode aset biner (.b64 -> file asli)
+        run: |
+          cd tekno-masa-depan-remotion/public
+          for p in $(find . -name '*.b64.part*' | sed 's/\.part[0-9]*$//' | sort -u); do cat $(ls $p.part* | sort) > "$p"; done
+          find . -name '*.b64' | while read f; do base64 -d "$f" > "${f%.b64}"; done
+          find . -type f | sort
+      - name: Render video panjang 1920x1080
+        working-directory: tekno-masa-depan-remotion
+        run: node render-long.mjs
+      - name: Verifikasi video panjang (1080p, durasi ~763 dtk, ada audio)
+        working-directory: tekno-masa-depan-remotion
+        run: |
+          F=out/tekno-masa-depan-run1-1080p.mp4
+          WH=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "$F")
+          AC=$(ffprobe -v error -select_streams a -show_entries stream=codec_name -of csv=p=0 "$F" | head -1)
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$F")
+          echo "long: ukuran=$WH audio=$AC durasi=$DUR"
+          if [ "$WH" != "1920,1080" ]; then echo "ERROR: bukan 1920x1080 ($WH)"; exit 1; fi
+          if [ -z "$AC" ]; then echo "ERROR: tanpa audio"; exit 1; fi
+          awk "BEGIN{exit !($DUR>745 && $DUR<785)}" || { echo "ERROR: durasi di luar 745-785 ($DUR)"; exit 1; }
+          ls -lh "$F"
+      - name: Upload artifact — video panjang
+        uses: actions/upload-artifact@v4
+        with:
+          name: tekno-masa-depan-run1-1080p
+          path: tekno-masa-depan-remotion/out/tekno-masa-depan-run1-1080p.mp4
+          retention-days: 30
+          compression-level: 0
+      - name: Terbitkan juga sebagai aset Release (agar bisa diunduh & diverifikasi)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="tekno-masa-depan-run1-long-${{ github.run_number }}"
+          gh release create "$TAG" --title "Tekno Masa Depan run1 — video panjang 1080p (run ${{ github.run_number }})" --notes "Render Remotion-first 98% motion grafis. Belum diupload ke YouTube — menunggu penilaian user." || true
+          gh release upload "$TAG" tekno-masa-depan-remotion/out/tekno-masa-depan-run1-1080p.mp4 --clobber
+  render-short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install ffmpeg (untuk verifikasi)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -1
+      - name: Install dependencies Remotion
+        working-directory: tekno-masa-depan-remotion
+        run: npm ci
+      - name: Decode aset biner (.b64 -> file asli)
+        run: |
+          cd tekno-masa-depan-remotion/public
+          for p in $(find . -name '*.b64.part*' | sed 's/\.part[0-9]*$//' | sort -u); do cat $(ls $p.part* | sort) > "$p"; done
+          find . -name '*.b64' | while read f; do base64 -d "$f" > "${f%.b64}"; done
+          find . -type f | sort
+      - name: Render Short 1440x2560 (2K, ~2 menit)
+        working-directory: tekno-masa-depan-remotion
+        run: node render-short.mjs
+      - name: Verifikasi Short (1440x2560, durasi ~124 dtk, ada audio)
+        working-directory: tekno-masa-depan-remotion
+        run: |
+          F=out/tekno-masa-depan-run1-short-2k.mp4
+          WH=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "$F")
+          AC=$(ffprobe -v error -select_streams a -show_entries stream=codec_name -of csv=p=0 "$F" | head -1)
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$F")
+          echo "short: ukuran=$WH audio=$AC durasi=$DUR"
+          if [ "$WH" != "1440,2560" ]; then echo "ERROR: bukan 1440x2560 ($WH)"; exit 1; fi
+          if [ -z "$AC" ]; then echo "ERROR: tanpa audio"; exit 1; fi
+          awk "BEGIN{exit !($DUR>112 && $DUR<138)}" || { echo "ERROR: durasi di luar 112-138 ($DUR)"; exit 1; }
+          ls -lh "$F"
+      - name: Upload artifact — Short
+        uses: actions/upload-artifact@v4
+        with:
+          name: tekno-masa-depan-run1-short-2k
+          path: tekno-masa-depan-remotion/out/tekno-masa-depan-run1-short-2k.mp4
+          retention-days: 30
+          compression-level: 0
+      - name: Terbitkan juga sebagai aset Release (agar bisa diunduh & diverifikasi)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="tekno-masa-depan-run1-short-${{ github.run_number }}"
+          gh release create "$TAG" --title "Tekno Masa Depan run1 — Short 2K 2 menit (run ${{ github.run_number }})" --notes "Render Remotion-first 98% motion grafis. Belum diupload ke YouTube — menunggu penilaian user." || true
+          gh release upload "$TAG" tekno-masa-depan-remotion/out/tekno-masa-depan-run1-short-2k.mp4 --clobber
